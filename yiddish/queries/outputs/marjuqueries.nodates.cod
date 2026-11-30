@@ -1,7 +1,7 @@
 /*
 PREFACE:  
 Copyright 2010 Beth Randall
-Date:  Mon Nov 30 17:01:49 GMT 2026
+Date:  Mon Nov 30 17:12:24 GMT 2026
 
 command file:     marjuqueries.c
 output file:      outputs/marjuqueries.nodates.cod
@@ -107980,7 +107980,7 @@ FOOTER
 
 /~*
 װוּ, אױף װעלכער גאַס?
-(Basia_Tishmanene,1_0_0489_0494.80)
+(1996E-TISHMANENE.YID.001,.1)
 *~/
 
 ( (CP-QUE-MAT (WADVP (CODE {s:1:490.52})
@@ -107990,11 +107990,11 @@ FOOTER
 				   (WNP (WD װעלכער) (N גאַס))))
 	      (PUNC ?)
 	      (CODE {e:1:491.931}))
-  (ID Basia_Tishmanene,1_0_0489_0494.80))
+  (ID 1996E-TISHMANENE.YID.001,.1))
 
 /~*
 אױף NABEREZHNE.
-(Basia_Tishmanene,1_0_0495_0497.81)
+(1996E-TISHMANENE.YID.001,.2)
 *~/
 
 ( (FRAG (PP (CODE {s:1:492.84})
@@ -108002,21 +108002,21 @@ FOOTER
 	    (NP (N NABEREZHNE))
 	    (PUNC .)
 	    (CODE {e:1:496.42})))
-  (ID Basia_Tishmanene,1_0_0495_0497.81))
+  (ID 1996E-TISHMANENE.YID.001,.2))
 
 /~*
 לערער?
-(Basia_Tishmanene,1_0_0498_0499.82)
+(1996E-TISHMANENE.YID.001,.3)
 *~/
 
 ( (FRAG (NP (CODE {s:1:502.7})
 	    (N לערער)
 	    (PUNC ?)))
-  (ID Basia_Tishmanene,1_0_0498_0499.82))
+  (ID 1996E-TISHMANENE.YID.001,.3))
 
 /~*
 oh, נע- צו װאָס איז דאָס?
-(Basia_Tishmanene,1_0_0500_0506.83)
+(1996E-TISHMANENE.YID.001,.4)
 *~/
 
 ( (CP-QUE-MAT (INTJ oh)
@@ -108026,53 +108026,54 @@ oh, נע- צו װאָס איז דאָס?
 	      (WPP-1 (CODE {s:1:507.4})
 		     (P צו)
 		     (WNP (WPRO װאָס)))
-	      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+	      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (PP *T*-1)
 		      (BEP איז)
 		      (NP-SBJ (D דאָס))
 		      (PUNC ?)))
-  (ID Basia_Tishmanene,1_0_0500_0506.83))
+  (ID 1996E-TISHMANENE.YID.001,.4))
 
 /~*
 װילסט באַרײדן?
-(Basia_Tishmanene,1_0_0507_0509.84)
+(1996E-TISHMANENE.YID.001,.5)
 *~/
 
-( (CP-QUE-MAT (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+( (CP-QUE-MAT (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (MDP װילסט)
 		      (NP-SBJ *pro*)
 		      (VB באַרײדן))
 	      (PUNC ?)
 	      (CODE {e:1:510.42}))
-  (ID Basia_Tishmanene,1_0_0507_0509.84))
+  (ID 1996E-TISHMANENE.YID.001,.5))
 
 /~*
 ah?
-(Basia_Tishmanene,1_0_0510_0511.85)
+(1996E-TISHMANENE.YID.001,.6)
 *~/
 
 ( (FRAG (CODE {s:1:512.6})
 	(INTJ ah)
 	(PUNC ?)
 	(CODE {e:1:513.36}))
-  (ID Basia_Tishmanene,1_0_0510_0511.85))
+  (ID 1996E-TISHMANENE.YID.001,.6))
 
 /~*
 mhm.
-(Basia_Tishmanene,1_0_0512_0513.86)
+(1996E-TISHMANENE.YID.001,.7)
 *~/
 
 ( (FRAG (CODE {s:1:516.0})
 	(INTJ mhm)
 	(PUNC .)
 	(CODE {e:1:518.3}))
-  (ID Basia_Tishmanene,1_0_0512_0513.86))
+  (ID 1996E-TISHMANENE.YID.001,.7))
 
 /~*
 פֿאַר דערפֿאַר האָב איך זיך געדרײט די גאַנצע צײַט,
+(1996E-TISHMANENE.YID.001,.8)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:ov:rfl:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:ov:rfl:written:1996:ourcorpus)
 	  (CODE {s:1:518.3})
 	  (PP (P-DBL פֿאַר) (DR+P דערפֿאַר))
 	  (HVP האָב)
@@ -108080,14 +108081,15 @@ mhm.
 	  (NP-RFL (PRO זיך))
 	  (VBN געדרײט)
 	  (NP-MSR (D די) (ADJ גאַנצע) (N צײַט))
-	  (PUNC ,)))
+	  (PUNC ,))
+  (ID 1996E-TISHMANENE.YID.001,.8))
 
 /~*
 איך האָב ניט געװעלט דאָס אָנ> <הײבן.
-(Basia_Tishmanene,1_0_0514_0530.87)
+(1996E-TISHMANENE.YID.001,.9)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:ov:rp_and_posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:ov:rp_and_posobj:written:1996:ourcorpus)
 	  (NP-SBJ (PRO איך))
 	  (HVP האָב)
 	  (NEG ניט)
@@ -108097,54 +108099,60 @@ mhm.
 	  (VB <הײבן)
 	  (PUNC .)
 	  (CODE {e:1:523.6}))
-  (ID Basia_Tishmanene,1_0_0514_0530.87))
+  (ID 1996E-TISHMANENE.YID.001,.9))
 
 /~*
 עס האָט זיך געדרײט,
-(Basia_Tishmanene,1_0_0531_0541.88)
+(1996E-TISHMANENE.YID.001,.10)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:ov:rfl:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:ov:rfl:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:523.6})
 		  (ES עס))
 	  (HVP האָט)
 	  (NP-RFL (PRO זיך))
 	  (VBN געדרײט)
 	  (PUNC ,))
-  (ID Basia_Tishmanene,1_0_0531_0541.88))
+  (ID 1996E-TISHMANENE.YID.001,.10))
 
 /~*
 דאָ דאָס,
+(1996E-TISHMANENE.YID.001,.11)
 *~/
 
 ( (FRAG (ADVP-LOC (ADV דאָ))
 	(NP (D דאָס))
-	(PUNC ,)))
+	(PUNC ,))
+  (ID 1996E-TISHMANENE.YID.001,.11))
 
 /~*
 דאָ דאָס.
+(1996E-TISHMANENE.YID.001,.12)
 *~/
 
 ( (FRAG (ADVP-LOC (ADV דאָ))
 	(NP (D דאָס))
 	(PUNC .)
-	(CODE {e:1:527.52})))
+	(CODE {e:1:527.52}))
+  (ID 1996E-TISHMANENE.YID.001,.12))
 
 /~*
 דאָ איז דער מאַן געשטאָרבן,
+(1996E-TISHMANENE.YID.001,.13)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (ADVP-LOC (CODE {s:1:527.52})
 		    (ADV דאָ))
 	  (BEP איז)
 	  (NP-SBJ (D דער) (N מאַן))
 	  (VBN געשטאָרבן)
-	  (PUNC ,)))
+	  (PUNC ,))
+  (ID 1996E-TISHMANENE.YID.001,.13))
 
 /~*
 דאָ איז eh spn.
-(Basia_Tishmanene,1_0_0542_0551.89)
+(1996E-TISHMANENE.YID.001,.14)
 *~/
 
 ( (FRAG (ADVP-LOC (ADV דאָ))
@@ -108153,14 +108161,14 @@ mhm.
 	(DISFL spn)
 	(PUNC .)
 	(CODE {e:1:533.82}))
-  (ID Basia_Tishmanene,1_0_0542_0551.89))
+  (ID 1996E-TISHMANENE.YID.001,.14))
 
 /~*
 כ’> <האָב זיך געלערנט אַ פֿאַך, שנײַדערײַ.
-(Basia_Tishmanene,1_0_0552_0559.90)
+(1996E-TISHMANENE.YID.001,.15)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:ovo:rfl_and_posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:ovo:rfl_and_posobj:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:536.973})
 		  (PRO כ’>))
 	  (HVP <האָב)
@@ -108172,11 +108180,11 @@ mhm.
 		  (NP-PRN (N שנײַדערײַ)))
 	  (PUNC .)
 	  (CODE {e:1:540.4}))
-  (ID Basia_Tishmanene,1_0_0552_0559.90))
+  (ID 1996E-TISHMANENE.YID.001,.15))
 
 /~*
 געענדיקט אָרט, די די שקאָלע. אַ שקאָלע אַזאַ.
-(Basia_Tishmanene,1_0_0560_0566.91)
+(1996E-TISHMANENE.YID.001,.16)
 *~/
 
 ( (FRAG (CODE {s:1:540.4})
@@ -108191,22 +108199,22 @@ mhm.
 			(ADJP (ADJ אַזאַ))
 			(PUNC .)
 			(CODE {e:1:548.64}))))
-  (ID Basia_Tishmanene,1_0_0560_0566.91))
+  (ID 1996E-TISHMANENE.YID.001,.16))
 
 /~*
 װאָס?
-(Basia_Tishmanene,1_0_0571_0572.93)
+(1996E-TISHMANENE.YID.001,.17)
 *~/
 
 ( (CP-QUE-MAT (WNP (CODE {s:1:551.58})
 		   (WPRO װאָס))
 	      (PUNC ?)
 	      (CODE {e:1:552.567}))
-  (ID Basia_Tishmanene,1_0_0571_0572.93))
+  (ID 1996E-TISHMANENE.YID.001,.17))
 
 /~*
 אין די שול?
-(Basia_Tishmanene,1_0_0573_0576.94)
+(1996E-TISHMANENE.YID.001,.18)
 *~/
 
 ( (FRAG (PP (CODE {s:1:555.04})
@@ -108214,14 +108222,14 @@ mhm.
 	    (NP (D די) (N שול))
 	    (PUNC ?)
 	    (CODE {e:1:556.233})))
-  (ID Basia_Tishmanene,1_0_0573_0576.94))
+  (ID 1996E-TISHMANENE.YID.001,.18))
 
 /~*
 נו, שלאָסערײַ איז געװען אױך.
-(Basia_Tishmanene,1_0_0577_0583.95)
+(1996E-TISHMANENE.YID.001,.19)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:556.72})
 	  (INTJ נו)
 	  (PUNC ,)
@@ -108232,13 +108240,14 @@ mhm.
 	  (ADVP (ADV אױך))
 	  (PUNC .)
 	  (CODE {e:1:558.98}))
-  (ID Basia_Tishmanene,1_0_0577_0583.95))
+  (ID 1996E-TISHMANENE.YID.001,.19))
 
 /~*
 ייִנגלעך האָבן געלערנט אַנדערש װוּ, eh נו, אונטן,
+(1996E-TISHMANENE.YID.001,.20)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:558.98})
 		  (NS ייִנגלעך))
 	  (HVP האָבן)
@@ -108251,14 +108260,15 @@ mhm.
 	  (INTJ נו)
 	  (PUNC ,)
 	  (ADVP-LOC (ADV אונטן))
-	  (PUNC ,)))
+	  (PUNC ,))
+  (ID 1996E-TISHMANENE.YID.001,.20))
 
 /~*
 און מיר זײַנען געװען העכער.
-(Basia_Tishmanene,1_0_0584_0599.96)
+(1996E-TISHMANENE.YID.001,.21)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CONJ און)
 	  (NP-SBJ (PRO מיר))
 	  (BEP זײַנען)
@@ -108266,13 +108276,14 @@ mhm.
 	  (ADVP-LOC (ADVR העכער))
 	  (PUNC .)
 	  (CODE {e:1:565.04}))
-  (ID Basia_Tishmanene,1_0_0584_0599.96))
+  (ID 1996E-TISHMANENE.YID.001,.21))
 
 /~*
 נו, eh, eh אײנער האָט געלערנט אין תּלמוד־תּורה
+(1996E-TISHMANENE.YID.001,.22)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:569.08})
 	  (INTJ נו)
 	  (PUNC ,)
@@ -108283,18 +108294,20 @@ mhm.
 	  (VBN געלערנט)
 	  (PP (P אין)
 	      (NP (N תּלמוד־תּורה)
-		  (CODE {e:1:574.98})))))
+		  (CODE {e:1:574.98}))))
+  (ID 1996E-TISHMANENE.YID.001,.22))
 
 /~*
 און אײנער האָט געלערנט, mhm, ער איז געװען ניט זײער גראַמאָטנע, eh, געענדיקט
 עטלעכע קלאַסן, ביז אַװעק אַרבעטן װײַלע ס’> <איז אָפּ> <געשטאָרבן דער טאַטע
 פֿרי,
+(1996E-TISHMANENE.YID.001,.23)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
-	  (IP-MAT-1 (CODING-IP-MAT-1 z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
+	  (IP-MAT-1 (CODING-IP-MAT-1 z:z:z:written:1996:ourcorpus)
 		    (FS (CODE {s:1:574.98})
-			(IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+			(IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 				(CONJ און)
 				(NP-SBJ (ONE אײנער))
 				(HVP האָט)
@@ -108311,52 +108324,55 @@ mhm.
 	  (CODE {e:1:581.24})
 	  (CODE {s:1:581.24})
 	  (DISFL eh,)
-	  (CONJP (IP-MAT=1 (CODING-IP-MAT=1 z:vo:qobj:written:z:ourcorpus)
+	  (CONJP (IP-MAT=1 (CODING-IP-MAT=1 z:vo:qobj:written:1996:ourcorpus)
 			   (VBN געענדיקט)
 			   (NP-OB1 (Q עטלעכע) (NS קלאַסן))
 			   (PUNC ,)
 			   (PP (P ביז)
 			       (ADVP (ADV אַװעק)))))
-	  (CONJP (IP-MAT=1 (CODING-IP-MAT=1 z:z:z:written:z:ourcorpus)
+	  (CONJP (IP-MAT=1 (CODING-IP-MAT=1 z:z:z:written:1996:ourcorpus)
 			   (VB אַרבעטן)
 			   (CODE {e:1:585.6})
 			   (CP-ADV (CODE {s:1:585.6})
 				   (C װײַלע)
-				   (IP-SUB (CODING-IP-SUB sub:ov:rp:written:z:ourcorpus)
+				   (IP-SUB (CODING-IP-SUB sub:ov:rp:written:1996:ourcorpus)
 					   (NP-SBJ (ES ס’>))
 					   (BEP <איז)
 					   (RP אָפּ>)
 					   (VBN <געשטאָרבן)
 					   (NP-LGS (D דער) (N טאַטע))
 					   (ADVP-TMP (ADV פֿרי))))))
-	  (PUNC ,)))
+	  (PUNC ,))
+  (ID 1996E-TISHMANENE.YID.001,.23))
 
 /~*
 און מ’> <האָט געמוזט אַװעק> <גײן אַרבעטן, איר פֿאַרשטײט.
+(1996E-TISHMANENE.YID.001,.24)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CONJ און)
 	  (NP-SBJ (MAN מ’>))
 	  (HVP <האָט)
 	  (MDN געמוזט)
 	  (ADVP-DIR (ADV אַװעק>))
 	  (VB <גײן)
-	  (IP-INF-PRP (CODING-IP-INF-PRP z:z:z:written:z:ourcorpus)
+	  (IP-INF-PRP (CODING-IP-INF-PRP z:z:z:written:1996:ourcorpus)
 		      (VB אַרבעטן))
 	  (PUNC ,)
-	  (IP-MAT-PRN (CODING-IP-MAT-PRN z:z:z:written:z:ourcorpus)
+	  (IP-MAT-PRN (CODING-IP-MAT-PRN z:z:z:written:1996:ourcorpus)
 		      (NP-SBJ (PRO איר))
 		      (VBP פֿאַרשטײט))
 	  (PUNC .)
-	  (CODE {e:1:596.02})))
+	  (CODE {e:1:596.02}))
+  (ID 1996E-TISHMANENE.YID.001,.24))
 
 /~*
 נו מע האָט כאַ- נאָך דעם האָט מען חתונה געהאַט.
-(Basia_Tishmanene,1_0_0642_0651.98)
+(1996E-TISHMANENE.YID.001,.25)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:601.18})
 	  (INTJ נו)
 	  (FS (NP-SBJ (MAN מע))
@@ -108370,14 +108386,14 @@ mhm.
 	  (HVN געהאַט)
 	  (PUNC .)
 	  (CODE {e:1:606.48}))
-  (ID Basia_Tishmanene,1_0_0642_0651.98))
+  (ID 1996E-TISHMANENE.YID.001,.25))
 
 /~*
 בײַ אײנע איז גיך אָפּ> <געשטאָרבן דער מאַן.
-(Basia_Tishmanene,1_0_0652_0659.99)
+(1996E-TISHMANENE.YID.001,.26)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:ov:rp:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:ov:rp:written:1996:ourcorpus)
 	  (PP (CODE {s:1:606.48})
 	      (P בײַ)
 	      (NP (ONE אײנע)))
@@ -108388,14 +108404,14 @@ mhm.
 	  (NP-SBJ (D דער) (N מאַן))
 	  (PUNC .)
 	  (CODE {e:1:610.14}))
-  (ID Basia_Tishmanene,1_0_0652_0659.99))
+  (ID 1996E-TISHMANENE.YID.001,.26))
 
 /~*
 די אַנדערע איז אױכעט eh ניט פֿױגלדיק געלעבט.
-(Basia_Tishmanene,1_0_0660_0667.100)
+(1996E-TISHMANENE.YID.001,.27)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:610.14})
 		  (D די)
 		  (OTHER אַנדערע))
@@ -108407,14 +108423,14 @@ mhm.
 	  (VBN געלעבט)
 	  (PUNC .)
 	  (CODE {e:1:615.82}))
-  (ID Basia_Tishmanene,1_0_0660_0667.100))
+  (ID 1996E-TISHMANENE.YID.001,.27))
 
 /~*
 V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
-(Basia_Tishmanene,1_0_0668_0676.101)
+(1996E-TISHMANENE.YID.001,.28)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:615.82})
 	  (INTJP (DISFL V) (FW OBSHCHEM))
 	  (NP-SBJ (ES ס’>))
@@ -108424,14 +108440,14 @@ V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
 	  (BEN געװען)
 	  (PUNC .)
 	  (CODE {e:1:619.343}))
-  (ID Basia_Tishmanene,1_0_0668_0676.101))
+  (ID 1996E-TISHMANENE.YID.001,.28))
 
 /~*
 אײנע האָט געלעבט מיט אונדז,
-(Basia_Tishmanene,1_0_0677_0690.102)
+(1996E-TISHMANENE.YID.001,.29)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:621.42})
 		  (ONE אײנע))
 	  (HVP האָט)
@@ -108439,13 +108455,14 @@ V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
 	  (PP (P מיט)
 	      (NP (PRO אונדז)))
 	  (PUNC ,))
-  (ID Basia_Tishmanene,1_0_0677_0690.102))
+  (ID 1996E-TISHMANENE.YID.001,.29))
 
 /~*
 און אײנע האָט געלעבט אױף יאַנעװער גאַס.
+(1996E-TISHMANENE.YID.001,.30)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CONJ און)
 	  (NP-SBJ (ONE אײנע))
 	  (HVP האָט)
@@ -108453,14 +108470,15 @@ V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
 	  (PP (P אױף)
 	      (NP (NPR יאַנעװער) (NPR גאַס)))
 	  (PUNC .)
-	  (CODE {e:1:626.32})))
+	  (CODE {e:1:626.32}))
+  (ID 1996E-TISHMANENE.YID.001,.30))
 
 /~*
 און אײנע איז געװען אַ קראַנקע, װאָס האָט אין גאַנצן ניט געאַרבעט.
-(Basia_Tishmanene,1_0_0691_0704.103)
+(1996E-TISHMANENE.YID.001,.31)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:626.32})
 	  (CONJ און)
 	  (NP-SBJ (ONE אײנע))
@@ -108471,7 +108489,7 @@ V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
 		  (PUNC ,)
 		  (CP-REL (WNP-1 0)
 			  (C װאָס)
-			  (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+			  (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 				  (NP-SBJ *T*-1)
 				  (HVP האָט)
 				  (PP (P אין)
@@ -108479,37 +108497,37 @@ V OBSHCHEM ס’> <איז געװען אַ שװערער לעבן געװען.
 				  (NEG ניט)
 				  (VBN געאַרבעט))))
 	  (PUNC .))
-  (ID Basia_Tishmanene,1_0_0691_0704.103))
+  (ID 1996E-TISHMANENE.YID.001,.31))
 
 /~*
 איר פֿאַרשטײט?
-(Basia_Tishmanene,1_0_0705_0707.104)
+(1996E-TISHMANENE.YID.001,.32)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (PRO איר))
 	  (VBP פֿאַרשטײט)
 	  (PUNC ?)
 	  (CODE {e:1:633.08}))
-  (ID Basia_Tishmanene,1_0_0705_0707.104))
+  (ID 1996E-TISHMANENE.YID.001,.32))
 
 /~*
 ah?
-(Basia_Tishmanene,1_0_0708_0709.105)
+(1996E-TISHMANENE.YID.001,.33)
 *~/
 
 ( (FRAG (CODE {s:1:635.88})
 	(INTJ ah)
 	(PUNC ?)
 	(CODE {e:1:636.4}))
-  (ID Basia_Tishmanene,1_0_0708_0709.105))
+  (ID 1996E-TISHMANENE.YID.001,.33))
 
 /~*
 בין איך אַװעק בײַ אַ בעל־הביתטע אַרבעטן.
-(Basia_Tishmanene,1_0_0710_0717.106)
+(1996E-TISHMANENE.YID.001,.34)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:639.28})
 	  (BEP בין)
 	  (NP-SBJ (PRO איך))
@@ -108519,14 +108537,14 @@ ah?
 	  (VB אַרבעטן)
 	  (PUNC .)
 	  (CODE {e:1:643.28}))
-  (ID Basia_Tishmanene,1_0_0710_0717.106))
+  (ID 1996E-TISHMANENE.YID.001,.34))
 
 /~*
 בײַ פֿרױ שיבאָלעסן בין איך אַװעק אַרבעטן.
-(Basia_Tishmanene,1_0_0718_0725.107)
+(1996E-TISHMANENE.YID.001,.35)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (PP (CODE {s:1:643.28})
 	      (P בײַ)
 	      (NP (N פֿרױ)
@@ -108537,37 +108555,37 @@ ah?
 	  (VB אַרבעטן)
 	  (PUNC .)
 	  (CODE {e:1:650.2}))
-  (ID Basia_Tishmanene,1_0_0718_0725.107))
+  (ID 1996E-TISHMANENE.YID.001,.35))
 
 /~*
 נײן.
-(Basia_Tishmanene,1_0_0726_0727.108)
+(1996E-TISHMANENE.YID.001,.36)
 *~/
 
 ( (INTJP (CODE {s:1:653.04})
 	 (INTJ נײן)
 	 (PUNC .))
-  (ID Basia_Tishmanene,1_0_0726_0727.108))
+  (ID 1996E-TISHMANENE.YID.001,.36))
 
 /~*
 שנײַדערײַ האָב איך געאַרבעט.
-(Basia_Tishmanene,1_0_0728_0732.109)
+(1996E-TISHMANENE.YID.001,.37)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:ov:posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:ov:posobj:written:1996:ourcorpus)
 	  (NP-OB1 (N שנײַדערײַ))
 	  (HVP האָב)
 	  (NP-SBJ (PRO איך))
 	  (VBN געאַרבעט)
 	  (PUNC .))
-  (ID Basia_Tishmanene,1_0_0728_0732.109))
+  (ID 1996E-TISHMANENE.YID.001,.37))
 
 /~*
 איך האָב געענדיקט די שקו- די שקאָלע דרײַ יאָר צײַט
-(Basia_Tishmanene,1_0_0733_0751.110)
+(1996E-TISHMANENE.YID.001,.38)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:vo:posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:vo:posobj:written:1996:ourcorpus)
 	  (NP-SBJ (PRO איך))
 	  (HVP האָב)
 	  (VBN געענדיקט)
@@ -108580,13 +108598,14 @@ ah?
 		  (N יאָר)
 		  (NP-COM (N צײַט)
 			  (CODE {e:1:659.58}))))
-  (ID Basia_Tishmanene,1_0_0733_0751.110))
+  (ID 1996E-TISHMANENE.YID.001,.38))
 
 /~*
 נאָך דעם בין איך אַװעק אַרבעטן בײַ אַ שנײַדערקע.
+(1996E-TISHMANENE.YID.001,.39)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (PP (CODE {s:1:659.58})
 	      (P נאָך)
 	      (NP (D דעם)
@@ -108599,44 +108618,47 @@ ah?
 	  (PP (P בײַ)
 	      (NP (D אַ) (N שנײַדערקע)))
 	  (PUNC .)
-	  (CODE {e:1:664.78})))
+	  (CODE {e:1:664.78}))
+  (ID 1996E-TISHMANENE.YID.001,.39))
 
 /~*
 אָט.
-(Basia_Tishmanene,1_0_0752_0753.111)
+(1996E-TISHMANENE.YID.001,.40)
 *~/
 
 ( (FRAG (CODE {s:1:664.78})
 	(FP אָט)
 	(PUNC .)
 	(CODE {e:1:667.28}))
-  (ID Basia_Tishmanene,1_0_0752_0753.111))
+  (ID 1996E-TISHMANENE.YID.001,.40))
 
 /~*
 איך געדענק,
-(Basia_Tishmanene,1_0_0754_0760.112)
+(1996E-TISHMANENE.YID.001,.41)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:674.256})
 		  (PRO איך))
 	  (VBP געדענק)
 	  (NP-OB1 *pro*)
 	  (PUNC ,))
-  (ID Basia_Tishmanene,1_0_0754_0760.112))
+  (ID 1996E-TISHMANENE.YID.001,.41))
 
 /~*
 פֿאַר װאָס ניט?
+(1996E-TISHMANENE.YID.001,.42)
 *~/
 
 ( (CP-QUE-MAT (WPP (P פֿאַר)
 		   (WNP (WPRO װאָס)))
 	      (NEG ניט)
-	      (PUNC ?)))
+	      (PUNC ?))
+  (ID 1996E-TISHMANENE.YID.001,.42))
 
 /~*
 פֿאַר װאָס ניט?
-(Basia_Tishmanene,1_0_0761_0764.113)
+(1996E-TISHMANENE.YID.001,.43)
 *~/
 
 ( (CP-QUE-MAT (WPP (P פֿאַר)
@@ -108644,14 +108666,14 @@ ah?
 	      (NEG ניט)
 	      (PUNC ?)
 	      (CODE {e:1:679.14}))
-  (ID Basia_Tishmanene,1_0_0761_0764.113))
+  (ID 1996E-TISHMANENE.YID.001,.43))
 
 /~*
 קלײדער האָב איך גענײט.
-(Basia_Tishmanene,1_0_0765_0769.114)
+(1996E-TISHMANENE.YID.001,.44)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:ov:posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:ov:posobj:written:1996:ourcorpus)
 	  (NP-OB1 (CODE {s:1:682.04})
 		  (NS קלײדער))
 	  (HVP האָב)
@@ -108659,14 +108681,14 @@ ah?
 	  (VBN גענײט)
 	  (PUNC .)
 	  (CODE {e:1:685.1}))
-  (ID Basia_Tishmanene,1_0_0765_0769.114))
+  (ID 1996E-TISHMANENE.YID.001,.44))
 
 /~*
 ס’> <איז געװען. ס- חבֿרטעס, דאָס די װאָס האָבן געאַרבעט,
-(Basia_Tishmanene,1_0_0770_0772.115)
+(1996E-TISHMANENE.YID.001,.45)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:688.54})
 		  (ES ס’>))
 	  (BEP <איז)
@@ -108681,42 +108703,44 @@ ah?
 			  (D די)
 			  (CP-REL (WNP-1 0)
 				  (C װאָס)
-				  (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+				  (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 					  (NP-SBJ *T*-1)
 					  (HVP האָבן)
 					  (VBN געאַרבעט)))))
 	  (PUNC ,))
-  (ID Basia_Tishmanene,1_0_0770_0772.115))
+  (ID 1996E-TISHMANENE.YID.001,.45))
 
 /~*
 אָבער אַ קלײנע מאַסטערסקײַע איז געװען.
+(1996E-TISHMANENE.YID.001,.46)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CONJ אָבער)
 	  (NP-PRD (D אַ) (ADJ קלײנע) (N מאַסטערסקײַע))
 	  (BEP איז)
 	  (NP-SBJ *pro*)
 	  (BEN געװען)
 	  (PUNC .)
-	  (CODE {e:1:700.06})))
+	  (CODE {e:1:700.06}))
+  (ID 1996E-TISHMANENE.YID.001,.46))
 
 /~*
 נײן.
-(Basia_Tishmanene,1_0_0788_0789.117)
+(1996E-TISHMANENE.YID.001,.47)
 *~/
 
 ( (FRAG (CODE {s:1:703.96})
 	(INTJ נײן)
 	(PUNC .))
-  (ID Basia_Tishmanene,1_0_0788_0789.117))
+  (ID 1996E-TISHMANENE.YID.001,.47))
 
 /~*
 זײ זײַנען עפּעס געװען ייִנגער פֿאַר מיר.
-(Basia_Tishmanene,1_0_0790_0797.118)
+(1996E-TISHMANENE.YID.001,.48)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (PRO זײ))
 	  (BEP זײַנען)
 	  (NP-1 (Q עפּעס))
@@ -108727,11 +108751,11 @@ ah?
 		    (NP (PRO מיר))))
 	  (PUNC .)
 	  (CODE {e:1:708.36}))
-  (ID Basia_Tishmanene,1_0_0790_0797.118))
+  (ID 1996E-TISHMANENE.YID.001,.48))
 
 /~*
 איז, eh. hm.
-(Basia_Tishmanene,1_0_0798_0801.119)
+(1996E-TISHMANENE.YID.001,.49)
 *~/
 
 ( (FRAG (CODE {s:1:708.36})
@@ -108741,28 +108765,28 @@ ah?
 	(PUNC .)
 	(NPR hm)
 	(PUNC .))
-  (ID Basia_Tishmanene,1_0_0798_0801.119))
+  (ID 1996E-TISHMANENE.YID.001,.49))
 
 /~*
 ס’> <האָט שױן געענדיקט?
-(Basia_Tishmanene,1_0_0804_0807.121)
+(1996E-TISHMANENE.YID.001,.50)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (PRO ס’>))
 	  (HVP <האָט)
 	  (ADVP-DIAGN-TMP (ADV שױן))
 	  (VBN געענדיקט)
 	  (PUNC ?)
 	  (CODE {e:1:713.32}))
-  (ID Basia_Tishmanene,1_0_0804_0807.121))
+  (ID 1996E-TISHMANENE.YID.001,.50))
 
 /~*
 oh, ס’> <װערט מיר הײס.
-(Basia_Tishmanene,1_0_0808_0813.122)
+(1996E-TISHMANENE.YID.001,.51)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:714.02})
 	  (INTJ oh)
 	  (PUNC ,)
@@ -108772,11 +108796,11 @@ oh, ס’> <װערט מיר הײס.
 	  (ADJP (ADJ הײס))
 	  (PUNC .)
 	  (CODE {e:1:716.16}))
-  (ID Basia_Tishmanene,1_0_0808_0813.122))
+  (ID 1996E-TISHMANENE.YID.001,.51))
 
 /~*
 יע, װי סע האָט זיך אָנ> <געהױבן די קריג.
-(Basia_Tishmanene,1_0_0814_0823.123)
+(1996E-TISHMANENE.YID.001,.52)
 *~/
 
 ( (FRAG (CODE {s:1:720.7})
@@ -108784,7 +108808,7 @@ oh, ס’> <װערט מיר הײס.
 	(PUNC ,)
 	(CP-ADV (WADVP-1 (WADV װי))
 		(C 0)
-		(IP-SUB (CODING-IP-SUB sub:ov:rp_and_rfl:written:z:ourcorpus)
+		(IP-SUB (CODING-IP-SUB sub:ov:rp_and_rfl:written:1996:ourcorpus)
 			(ADVP-TMP *T*-1)
 			(NP-SBJ (ES סע))
 			(HVP האָט)
@@ -108794,28 +108818,28 @@ oh, ס’> <װערט מיר הײס.
 			(NP-LGS (D די) (N קריג))))
 	(PUNC .)
 	(CODE {e:1:723.563}))
-  (ID Basia_Tishmanene,1_0_0814_0823.123))
+  (ID 1996E-TISHMANENE.YID.001,.52))
 
 /~*
 נו?
-(Basia_Tishmanene,1_0_0824_0825.124)
+(1996E-TISHMANENE.YID.001,.53)
 *~/
 
 ( (FRAG (CODE {s:1:726.772})
 	(INTJ נו)
 	(PUNC ?)
 	(CODE {e:1:727.88}))
-  (ID Basia_Tishmanene,1_0_0824_0825.124))
+  (ID 1996E-TISHMANENE.YID.001,.53))
 
 /~*
 פֿאַר װאָס זאָל איך ניט געדענקען? eh.
-(Basia_Tishmanene,1_0_0826_0832.125)
+(1996E-TISHMANENE.YID.001,.54)
 *~/
 
 ( (CP-QUE-MAT (WPP-1 (CODE {s:1:730.02})
 		     (P פֿאַר)
 		     (WNP (WPRO װאָס)))
-	      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+	      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (PP *T*-1)
 		      (MDP זאָל)
 		      (NP-SBJ (PRO איך))
@@ -108827,19 +108851,19 @@ oh, ס’> <װערט מיר הײס.
 	      (INTJ eh)
 	      (PUNC .)
 	      (CODE {e:1:736.78}))
-  (ID Basia_Tishmanene,1_0_0826_0832.125))
+  (ID 1996E-TISHMANENE.YID.001,.54))
 
 /~*
 װאָס מײנט איר צו זאָגן, װאָס?.
-(Basia_Tishmanene,1_0_0835_0843.127)
+(1996E-TISHMANENE.YID.001,.55)
 *~/
 
 ( (CP-QUE-MAT (WNP-1 (CODE {s:1:736.78})
 		     (WPRO װאָס))
-	      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+	      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (VBP מײנט)
 		      (NP-SBJ (PRO איר))
-		      (IP-INF (CODING-IP-INF z:z:z:written:z:ourcorpus)
+		      (IP-INF (CODING-IP-INF z:z:z:written:1996:ourcorpus)
 			      (NP-OB1 *T*-1)
 			      (TO צו)
 			      (VB זאָגן)))
@@ -108847,57 +108871,57 @@ oh, ס’> <װערט מיר הײס.
 	      (REP (WNP (WPRO װאָס)))
 	      (PUNC ?)
 	      (PUNC .))
-  (ID Basia_Tishmanene,1_0_0835_0843.127))
+  (ID 1996E-TISHMANENE.YID.001,.55))
 
 /~*
 װאָס קען איך דערצײלן?
-(Basia_Tishmanene,1_0_0844_0848.128)
+(1996E-TISHMANENE.YID.001,.56)
 *~/
 
 ( (CP-QUE-MAT (WNP-1 (WPRO װאָס))
-	      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+	      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (NP-OB1 *T*-1)
 		      (MDP קען)
 		      (NP-SBJ (PRO איך))
 		      (VB דערצײלן)
 		      (PUNC ?)
 		      (CODE {e:1:741.3})))
-  (ID Basia_Tishmanene,1_0_0844_0848.128))
+  (ID 1996E-TISHMANENE.YID.001,.56))
 
 /~*
 ah?
-(Basia_Tishmanene,1_0_0849_0850.129)
+(1996E-TISHMANENE.YID.001,.57)
 *~/
 
 ( (FRAG (CODE {s:1:743.88})
 	(INTJ ah)
 	(PUNC ?)
 	(CODE {e:1:744.52}))
-  (ID Basia_Tishmanene,1_0_0849_0850.129))
+  (ID 1996E-TISHMANENE.YID.001,.57))
 
 /~*
 װי איך בין געביטן?
-(Basia_Tishmanene,1_0_0851_0855.130)
+(1996E-TISHMANENE.YID.001,.58)
 *~/
 
 ( (CP-QUE-SUB (WADVP-1 (CODE {s:1:747.0})
 		       (WADV װי))
 	      (C 0)
-	      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+	      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 		      (ADVP *T*-1)
 		      (NP-SBJ (PRO איך))
 		      (BEP בין)
 		      (VAN געביטן))
 	      (PUNC ?)
 	      (CODE {e:1:749.3}))
-  (ID Basia_Tishmanene,1_0_0851_0855.130))
+  (ID 1996E-TISHMANENE.YID.001,.58))
 
 /~*
 מ’> <איז איס- מ’> <איז צעלאָפֿן אַלע אין באַזונדערע ערטער.
-(Basia_Tishmanene,1_0_0856_0863.131)
+(1996E-TISHMANENE.YID.001,.59)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (FS (NP-SBJ (CODE {s:1:749.3})
 		      (MAN מ’>))
 	      (BEP <איז)
@@ -108910,15 +108934,15 @@ ah?
 	      (NP (ADJ באַזונדערע) (NS ערטער)))
 	  (PUNC .)
 	  (CODE {e:1:754.44}))
-  (ID Basia_Tishmanene,1_0_0856_0863.131))
+  (ID 1996E-TISHMANENE.YID.001,.59))
 
 /~*
 אײן ברודער איז געלאָפֿן אין, eh אין, eh, יאַ- אין יאַנ- ניט אין יאַנינע,
 אוטיאַן. אײַ-
-(Basia_Tishmanene,1_0_0864_0878.132)
+(1996E-TISHMANENE.YID.001,.60)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:754.44})
 		  (ONE אײן)
 		  (N ברודער))
@@ -108941,17 +108965,17 @@ ah?
 	  (CODE {s:1:761.673})
 	  (DISFL אײַ-)
 	  (CODE {e:1:761.915}))
-  (ID Basia_Tishmanene,1_0_0864_0878.132))
+  (ID 1996E-TISHMANENE.YID.001,.60))
 
 /~*
 גלײַך װי ס’> <האָט זיך אָנ> <געהױבן די קריג.
-(Basia_Tishmanene,1_0_0879_0886.133)
+(1996E-TISHMANENE.YID.001,.61)
 *~/
 
 ( (FRAG (CODE {s:1:762.9})
 	(ADVP-TMP (ADV גלײַך)
 		  (CP-ADV-PRN (C װי)
-			      (IP-SUB (CODING-IP-SUB sub:ov:rp_and_rfl:written:z:ourcorpus)
+			      (IP-SUB (CODING-IP-SUB sub:ov:rp_and_rfl:written:1996:ourcorpus)
 				      (NP-SBJ (ES ס’>))
 				      (HVP <האָט)
 				      (NP-RFL (PRO זיך))
@@ -108960,32 +108984,32 @@ ah?
 				      (NP-LGS (D די) (N קריג)))))
 	(PUNC .)
 	(CODE {e:1:765.24}))
-  (ID Basia_Tishmanene,1_0_0879_0886.133))
+  (ID 1996E-TISHMANENE.YID.001,.61))
 
 /~*
 אַך, װען די סאָװיעטן זײַנען געקומען.
-(Basia_Tishmanene,1_0_0887_0894.134)
+(1996E-TISHMANENE.YID.001,.62)
 *~/
 
 ( (FRAG (CODE {s:1:768.76})
 	(INTJ אַך)
 	(PUNC ,)
 	(CP-ADV (C װען)
-		(IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+		(IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 			(NP-SBJ (D די) (NS סאָװיעטן))
 			(BEP זײַנען)
 			(VBN געקומען)))
 	(PUNC .)
 	(CODE {e:1:772.16}))
-  (ID Basia_Tishmanene,1_0_0887_0894.134))
+  (ID 1996E-TISHMANENE.YID.001,.62))
 
 /~*
 נו, מ’> <האָט די, פֿון די מאַסטערסקײַעס װאָס איז געװען פֿאַר זיך, האָט מען
 געמאַכט אַרטעלן.
-(Basia_Tishmanene,1_0_0895_0913.135)
+(1996E-TISHMANENE.YID.001,.63)
 *~/
 
-( (IP-MAT (CODING-IP-MAT mat:vo:posobj:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT mat:vo:posobj:written:1996:ourcorpus)
 	  (CODE {s:1:772.16})
 	  (INTJ נו)
 	  (PUNC ,)
@@ -109000,7 +109024,7 @@ ah?
 		  (CP-REL (CODE {s:1:776.74})
 			  (WNP-1 0)
 			  (C װאָס)
-			  (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+			  (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 				  (NP-2 *T*-1)
 				  (BEP איז)
 				  (NP-SBJ-2 *exp*)
@@ -109014,27 +109038,27 @@ ah?
 	  (NP-OB1 (NS אַרטעלן))
 	  (PUNC .)
 	  (CODE {e:1:782.08}))
-  (ID Basia_Tishmanene,1_0_0895_0913.135))
+  (ID 1996E-TISHMANENE.YID.001,.63))
 
 /~*
 איר פֿאַרשטײט?
-(Basia_Tishmanene,1_0_0914_0916.136)
+(1996E-TISHMANENE.YID.001,.64)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:782.08})
 		  (PRO איר))
 	  (VBP פֿאַרשטײט)
 	  (PUNC ?)
 	  (CODE {e:1:783.36}))
-  (ID Basia_Tishmanene,1_0_0914_0916.136))
+  (ID 1996E-TISHMANENE.YID.001,.64))
 
 /~*
 נו, און מ’> <האָט געאַרבעט אין אַרטעל נאָך דעם.
-(Basia_Tishmanene,1_0_0917_0926.137)
+(1996E-TISHMANENE.YID.001,.65)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (CODE {s:1:784.84})
 	  (INTJ נו)
 	  (PUNC ,)
@@ -109048,11 +109072,11 @@ ah?
 	      (NP (D דעם)))
 	  (PUNC .)
 	  (CODE {e:1:789.36}))
-  (ID Basia_Tishmanene,1_0_0917_0926.137))
+  (ID 1996E-TISHMANENE.YID.001,.65))
 
 /~*
 נײן, נײן, נײן.
-(Basia_Tishmanene,1_0_0927_0932.138)
+(1996E-TISHMANENE.YID.001,.66)
 *~/
 
 ( (INTJP (CODE {s:1:792.48})
@@ -109062,35 +109086,35 @@ ah?
 	 (PUNC ,)
 	 (INTJ נײן)
 	 (PUNC .))
-  (ID Basia_Tishmanene,1_0_0927_0932.138))
+  (ID 1996E-TISHMANENE.YID.001,.66))
 
 /~*
 ניט די זעלבע.
-(Basia_Tishmanene,1_0_0933_0936.139)
+(1996E-TISHMANENE.YID.001,.67)
 *~/
 
 ( (FRAG (NEG ניט)
 	(NP-PRD (D די) (ADJ זעלבע))
 	(PUNC .))
-  (ID Basia_Tishmanene,1_0_0933_0936.139))
+  (ID 1996E-TISHMANENE.YID.001,.67))
 
 /~*
 אַן אַנדערע געװען.
-(Basia_Tishmanene,1_0_0937_0940.140)
+(1996E-TISHMANENE.YID.001,.68)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-PRD (D אַן) (OTHER אַנדערע))
 	  (BEP *)
 	  (NP-SBJ *pro*)
 	  (BEN געװען)
 	  (PUNC .)
 	  (CODE {e:1:799.4}))
-  (ID Basia_Tishmanene,1_0_0937_0940.140))
+  (ID 1996E-TISHMANENE.YID.001,.68))
 
 /~*
 װי װ-?
-(Basia_Tishmanene,1_0_0941_0943.141)
+(1996E-TISHMANENE.YID.001,.69)
 *~/
 
 ( (FRAG (WADVP (CODE {s:1:806.46})
@@ -109098,53 +109122,55 @@ ah?
 	       (REP (WPRO װ-)))
 	(PUNC ?)
 	(CODE {e:1:807.26}))
-  (ID Basia_Tishmanene,1_0_0941_0943.141))
+  (ID 1996E-TISHMANENE.YID.001,.69))
 
 /~*
 נו?
-(Basia_Tishmanene,1_0_0944_0945.142)
+(1996E-TISHMANENE.YID.001,.70)
 *~/
 
 ( (FRAG (CODE {s:1:809.859})
 	(INTJ נו)
 	(PUNC ?)
 	(CODE {e:1:810.46}))
-  (ID Basia_Tishmanene,1_0_0944_0945.142))
+  (ID 1996E-TISHMANENE.YID.001,.70))
 
 /~*
 אַזױ װי מ’> <איז געבליבן,
-(Basia_Tishmanene,1_0_0946_0955.143)
+(1996E-TISHMANENE.YID.001,.71)
 *~/
 
 ( (FRAG (ADVP (CODE {s:1:815.06})
 	      (ADVR אַזױ)
 	      (CP-CMP (C װי)
-		      (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+		      (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 			      (NP-SBJ (MAN מ’>))
 			      (BEP <איז)
 			      (VBN געבליבן))))
 	(PUNC ,))
-  (ID Basia_Tishmanene,1_0_0946_0955.143))
+  (ID 1996E-TISHMANENE.YID.001,.71))
 
 /~*
 אַזױ נו װײסט דאָך.
+(1996E-TISHMANENE.YID.001,.72)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (ADVP (ADVR אַזױ))
 	  (INTJ נו)
 	  (VBP װײסט)
 	  (NP-SBJ *pro*)
 	  (ADVP-DIAGN (ADV דאָך))
 	  (PUNC .)
-	  (CODE {e:1:819.58})))
+	  (CODE {e:1:819.58}))
+  (ID 1996E-TISHMANENE.YID.001,.72))
 
 /~*
 ס’> <איז אַ ביסל אַנדערש געװעזן װי װי פֿריִער.
-(Basia_Tishmanene,1_0_0956_0964.144)
+(1996E-TISHMANENE.YID.001,.73)
 *~/
 
-( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
+( (IP-MAT (CODING-IP-MAT z:z:z:written:1996:ourcorpus)
 	  (NP-SBJ (CODE {s:1:819.58})
 		  (PRO ס’>))
 	  (BEP <איז)
@@ -109157,26 +109183,25 @@ ah?
 		    (CODE {s:1:823.54})
 		    (WADJP-2 0)
 		    (C װי)
-		    (IP-SUB (CODING-IP-SUB z:z:z:written:z:ourcorpus)
+		    (IP-SUB (CODING-IP-SUB z:z:z:written:1996:ourcorpus)
 			    (ADJP *T*-2)
 			    (ADVP-TMP (ADVR פֿריִער))))
 	  (PUNC .)
 	  (CODE {e:1:828.68}))
-  (ID Basia_Tishmanene,1_0_0956_0964.144))
+  (ID 1996E-TISHMANENE.YID.001,.73))
 
 /~*
 װי?
-(Basia_Tishmanene,1_0_0965_0966.145)
+(1996E-TISHMANENE.YID.001,.74)
 *~/
 
 ( (CP-QUE-MAT (WADVP (CODE {s:1:832.4})
 		     (WADV װי))
 	      (PUNC ?))
-  (ID Basia_Tishmanene,1_0_0965_0966.145))
+  (ID 1996E-TISHMANENE.YID.001,.74))
 
 /~*
 כ’> <האָב חתונה געהאַט.
-(Basia_Tishmanene,1_0_0967_0970.146)
 *~/
 
 ( (IP-MAT (CODING-IP-MAT z:z:z:written:z:ourcorpus)
@@ -109185,8 +109210,7 @@ ah?
 	  (RP-N חתונה)
 	  (HVN געהאַט)
 	  (PUNC .)
-	  (CODE {e:1:837.56}))
-  (ID Basia_Tishmanene,1_0_0967_0970.146))
+	  (CODE {e:1:837.56})))
 /*
 FOOTER
   source file, hits/tokens/total
