@@ -356,6 +356,66 @@ data %>%
   )
 ```
 
+If we want to compare these to the `spoken` sources, it might make sense to filter by 20th century only:
+
+```{r}
+data %>%
+  filter(Modality == "written", Year >= 1900) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)"
+  )
+```
+
+And the remainder (pre-1900)
+
+```{r}
+data %>%
+  filter(Modality == "written", Year <= 1899) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)"
+  )
+```
+
 
 #### Spoken sources
 
@@ -391,13 +451,13 @@ data %>%
 
 ### Make some plots
 
-#### All data, by Clause Finiteness (instead of ClauseType), to simplify
+#### All written data, by Clause Finiteness (instead of ClauseType), to simplify
 
-TODO: This will need cleaning up
-Probably want to highlight the non-finite clauses, so swap the line styles?
+* Plotting `written` only, as `spoken` doesn't have much time variation and introduces possible confounds.
 
 ```{r message=FALSE, warning=FALSE}
 data %>%
+  filter(Modality == "written") %>%
   pivot_longer(
     cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
     names_to = "Constituent",
@@ -415,11 +475,15 @@ data %>%
     y = prop_VO,
     colour = Constituent,
     linetype = Finiteness,
+    shape = Finiteness,
     group = interaction(Constituent, Finiteness)
   )) +
-  geom_smooth(method = "loess", span = 0.4, se = F) +
+  geom_smooth(method = "loess", span = 0.5, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
   geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
   scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
   labs(
     x = "Year",
     y = "Proportion of VO",
@@ -428,73 +492,182 @@ data %>%
   ) +
   theme_minimal()
 ```
+There's a weird drop at the end for PRONOBJ, from the way the LOESS lines are fitted. Annoying! Anyway, there is too much going on here to present this..
 
+#### Compare "diagnostic" ones against regular nominative objects (written texts)
 
-#### Compare "diagnostic" ones (rfl, rp, pronobj) against regular posobj, by clause finiteness
+Group pronominal objects, reflexives and RPs. Exclude quantified objects.
 
-TODO
+```{r message=FALSE, warning=FALSE}
 
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  mutate(Constituent_comb = case_when(
+    Constituent %in% c("PRONOBJ", "RFL", "RP") ~ "Pronominal/Reflexive/RP",
+    Constituent == "POSOBJ" ~ "Nominal")) %>%
+  group_by(Year, Constituent_comb, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent_comb,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent_comb, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
+  geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+  labs(
+    x = "Year",
+    y = "Proportion of VO",
+    colour = "Constituent",
+    linetype = "Finiteness"
+  ) +
+  theme_minimal()
+```
+<br>
 
-
-#### Old plots below to remind what I was looking at (but redo with recoded vars)
+There are a couple of unusual early texts with high percentages of VO for our diagnostic thingies in Non-Finite clauses.
+What's going on here?
 
 ```{r}
-year_prop <- data %>%
-  group_by(WordOrder, Year, ClauseType, Corpus, Finiteness) %>%
-  summarise(n = n(), .groups = "drop_last") %>%
+data %>% filter(Finiteness == 'NonFinite', Modality == 'written') %>%
+    pivot_longer(
+    cols = c(RP, RFL, PRONOBJ),
+    values_to = "Order"
+  ) %>%
   group_by(Year) %>%
-  mutate(prop = n / sum(n))
-
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = ClauseType)) +
-  geom_line() +
-  geom_point() +
-  scale_y_continuous(labels = scales::percent) +
-  labs(
-    x = "Year",
-    y = "Proportion of VO",
-    colour = "Clause Type"
-  ) +
-  theme_minimal()
-```
-Look at the two corpora separately as well
-
-```{r}
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = Corpus)) +
-  geom_line() +
-  geom_point() +
-  scale_y_continuous(labels = scales::percent) +
-  labs(
-    x = "Year",
-    y = "Proportion of VO",
-    colour = "Corpus"
-  ) +
-  theme_minimal()
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(prop_VO)) %>%
+  head()
 ```
 
-Looking at non-finite vs finite clauses:
+These all have just a single observation, which just so happens to be VO.
 
-```{r}
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = Finiteness)) +
-  geom_line() +
+Redo the plot excluding cases with fewer than 3 (a bit arbitrary?) observations per cell to make things a bit more reliable.
+
+```{r message=FALSE, warning=FALSE}
+
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  mutate(Constituent_comb = case_when(
+    Constituent %in% c("PRONOBJ", "RFL", "RP") ~ "Pronominal/Reflexive/RP",
+    Constituent == "POSOBJ" ~ "Nominal")) %>%
+  group_by(Year, Constituent_comb, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  filter(n_VO + n_OV > 2) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent_comb,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent_comb, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
   geom_point() +
-  scale_y_continuous(labels = scales::percent) +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+ scale_colour_manual(values = c("mediumorchid4", "springgreen4")) +
   labs(
+    title = "Proportion of objects and particles following non-finite verbs (written sources)",
     x = "Year",
     y = "Proportion of VO",
-    colour = "Finiteness"
+    colour = "Constituent",
+    linetype = "Clause Finiteness",
+    shape = "Clause Finiteness"
   ) +
+    guides(
+  linetype = guide_legend(order = 2,
+                          override.aes = list(colour = "grey40")),
+  shape = guide_legend(order = 2),
+  colour = guide_legend(order = 1)
+) +
   theme_minimal()
 ```
 
+Try the same with just nominal/pronominal objects (in case RPs and reflexives are acting weird):
 
+```{r message=FALSE, warning=FALSE}
 
-## TODO
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(Year, Constituent, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  filter(n_VO + n_OV > 2) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
+  geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+ scale_colour_manual(values = c("mediumorchid4", "springgreen3"), labels = c("Nominal", "Pronominal")) +
+  labs(
+    title = "Proportion of objects following non-finite verbs (written sources)",
+    x = "Year",
+    y = "Proportion of VO",
+    colour = "Object Type",
+    linetype = "Clause Finiteness",
+    shape = "Clause Finiteness"
+  ) +
+  guides(
+  linetype = guide_legend(order = 2,
+                          override.aes = list(colour = "grey40")),
+  shape = guide_legend(order = 2),
+  colour = guide_legend(order = 1)
+) +
+  theme_minimal()
+```
 
-* Filter more by element type (pronouns more reliable than RP?)
-* Investigate the weird peaks - specific texts
+Similar overall shape but maybe a more dramatic rise for the pronominals in nonfinite clauses, so could be more interesting.
+
+If we just care about pronouns (and less so about reflexives, particles), then I would adjust the Coding Queries so they prioritise pronominals over the "both" cases (with reflexives and particles), which are not informative to the position of the pronoun when one element precedes and one element follows the verb.
