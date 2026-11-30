@@ -474,22 +474,22 @@ head(d)</code></pre>
 <pre class="r"><code>data &lt;- subset(d, ClauseType != &quot;z&quot; &amp; WordOrder != &quot;z&quot; &amp; Element != &quot;z&quot;)
 
 nrow(data)</code></pre>
-<pre><code>## [1] 9085</code></pre>
+<pre><code>## [1] 9089</code></pre>
 <p>Turn strings to factors, check:</p>
 <pre class="r"><code>data &lt;- mutate_if(data, is.character, as.factor)
 data$Year &lt;- as.numeric(as.character(data$Year))</code></pre>
 <pre><code>## Warning: NAs introduced by coercion</code></pre>
 <pre class="r"><code>summary(data)</code></pre>
 <pre><code>##  ClauseType     WordOrder             Element        Modality         Year     
-##  inf:1150   ov       :5806   posobj       :2824   spoken :1041   Min.   :1413  
-##  mat:5746   ovo      : 879   pronobj      :1667   written:8044   1st Qu.:1750  
-##  ppl:  96   ovo_check:  28   rp           :1314                  Median :1926  
-##  sub:2093   vo       :2372   rfl          : 936                  Mean   :1851  
+##  inf:1153   ov       :5808   posobj       :2826   spoken :1056   Min.   :1413  
+##  mat:5749   ovo      : 878   pronobj      :1661   written:8033   1st Qu.:1750  
+##  ppl:  96   ovo_check:  28   rp           :1319                  Median :1926  
+##  sub:2091   vo       :2375   rfl          : 938                  Mean   :1851  
 ##                              qobj         : 560                  3rd Qu.:1947  
-##                              rp_and_posobj: 543                  Max.   :2000  
-##                              (Other)      :1241                  NAs    :20    
+##                              rp_and_posobj: 546                  Max.   :2000  
+##                              (Other)      :1239                  NAs    :9     
 ##        Corpus    
-##  ourcorpus:2294  
+##  ourcorpus:2298  
 ##  ppchy    :6791  
 ##                  
 ##                  
@@ -499,46 +499,71 @@ data$Year &lt;- as.numeric(as.character(data$Year))</code></pre>
 ##                                                        Text     
 ##  1996e-dimantstein.int.yid,                              : 468  
 ##  1925e-bastomski.nar-folk.yid,                           : 229  
-##  2000eh-kraut.int.yid,                                   : 222  
 ##  1916e-aleykhem-bandiii-nybc202585_0012_0039.nar-fic.yid,: 210  
+##  2000eh-kraut.int.yid,                                   : 195  
 ##  1947e-royte-pomerantsen,248                             : 167  
 ##  1995e-abramson.int.yid,                                 : 161  
-##  (Other)                                                 :7628  
-##      Token        
-##  Min.   :   2.00  
-##  1st Qu.:  88.75  
-##  Median : 262.50  
-##  Mean   :1109.38  
-##  3rd Qu.:1030.25  
-##  Max.   :6697.00  
-##  NAs    :13</code></pre>
-<p>Remove NAs (Some tokens without labels?)</p>
+##  (Other)                                                 :7659  
+##      Token       
+##  Min.   :   2.0  
+##  1st Qu.:  87.0  
+##  Median : 258.5  
+##  Mean   :1106.3  
+##  3rd Qu.:1030.0  
+##  Max.   :6697.0  
+##  NAs    :11</code></pre>
+<pre class="r"><code>data %&gt;%
+  filter(if_any(everything(), is.na))</code></pre>
+<pre><code>##    ClauseType WordOrder            Element Modality Year    Corpus Text Token
+## 1         mat        ov            pronobj  written 1640     ppchy         NA
+## 2         mat        ov            pronobj  written   NA ourcorpus         NA
+## 3         mat        ov             posobj  written   NA ourcorpus         NA
+## 4         inf        ov            pronobj  written   NA ourcorpus         NA
+## 5         inf        ov            pronobj  written   NA ourcorpus         NA
+## 6         mat        ov pronobj_and_posobj  written   NA ourcorpus         NA
+## 7         sub       ovo        rp_and_qobj  written   NA ourcorpus         NA
+## 8         sub        ov            pronobj  written   NA ourcorpus         NA
+## 9         mat        ov            pronobj  written   NA ourcorpus         NA
+## 10        mat        ov                 rp  written   NA ourcorpus         NA
+## 11        sub        ov                 rp   spoken 2000 ourcorpus         NA</code></pre>
+<p>Remove NAs (Some tokens without labels). Check also that everything
+in the Finished folder has been re-IDd (and includes <code>int</code> in
+the title if appropriate, as it will default to <code>written</code>
+otherwise).</p>
 <pre class="r"><code>data &lt;- na.omit(data)
 summary(data)</code></pre>
 <pre><code>##  ClauseType     WordOrder             Element        Modality         Year     
-##  inf:1148   ov       :5791   posobj       :2817   spoken :1041   Min.   :1413  
-##  mat:5731   ovo      : 878   pronobj      :1660   written:8023   1st Qu.:1750  
-##  ppl:  96   ovo_check:  28   rp           :1310                  Median :1926  
-##  sub:2089   vo       :2367   rfl          : 935                  Mean   :1851  
+##  inf:1151   ov       :5798   posobj       :2825   spoken :1055   Min.   :1413  
+##  mat:5743   ovo      : 877   pronobj      :1655   written:8023   1st Qu.:1750  
+##  ppl:  96   ovo_check:  28   rp           :1317                  Median :1926  
+##  sub:2088   vo       :2375   rfl          : 938                  Mean   :1851  
 ##                              qobj         : 560                  3rd Qu.:1947  
-##                              rp_and_posobj: 543                  Max.   :2000  
-##                              (Other)      :1239                                
+##                              rp_and_posobj: 546                  Max.   :2000  
+##                              (Other)      :1237                                
 ##        Corpus    
-##  ourcorpus:2274  
+##  ourcorpus:2288  
 ##  ppchy    :6790  
 ##                  
 ##                  
 ##                  
 ##                  
 ##                  
-##                                                        Text          Token     
-##  1996e-dimantstein.int.yid,                              : 468   Min.   :   2  
-##  1925e-bastomski.nar-folk.yid,                           : 229   1st Qu.:  89  
-##  2000eh-kraut.int.yid,                                   : 222   Median : 263  
-##  1916e-aleykhem-bandiii-nybc202585_0012_0039.nar-fic.yid,: 210   Mean   :1110  
-##  1947e-royte-pomerantsen,248                             : 167   3rd Qu.:1032  
-##  1995e-abramson.int.yid,                                 : 161   Max.   :6697  
-##  (Other)                                                 :7607</code></pre>
+##                                                        Text     
+##  1996e-dimantstein.int.yid,                              : 468  
+##  1925e-bastomski.nar-folk.yid,                           : 229  
+##  1916e-aleykhem-bandiii-nybc202585_0012_0039.nar-fic.yid,: 210  
+##  2000eh-kraut.int.yid,                                   : 195  
+##  1947e-royte-pomerantsen,248                             : 167  
+##  1995e-abramson.int.yid,                                 : 161  
+##  (Other)                                                 :7648  
+##      Token       
+##  Min.   :   2.0  
+##  1st Qu.:  87.0  
+##  Median : 258.5  
+##  Mean   :1106.3  
+##  3rd Qu.:1030.0  
+##  Max.   :6697.0  
+## </code></pre>
 <p>Check for dating errors (when token number is listed as the year
 instead of actual year).</p>
 <pre class="r"><code>data %&gt;% filter (Year == Token)</code></pre>
@@ -548,13 +573,20 @@ instead of actual year).</p>
 <p>Reorder some labels for convenience</p>
 <pre class="r"><code>data$WordOrder &lt;- factor(data$WordOrder, levels = c(&quot;vo&quot;, &quot;ov&quot;, &quot;ovo&quot;, &quot;ovo_check&quot;))
 
+data$ClauseType &lt;- case_when(
+    data$ClauseType == &quot;mat&quot; ~ &quot;Matrix&quot;,
+    data$ClauseType == &quot;sub&quot; ~ &quot;Subordinate&quot;,
+    data$ClauseType == &quot;inf&quot; ~ &quot;Infinitival&quot;,
+    data$ClauseType == &quot;ppl&quot; ~ &quot;Participial&quot;
+  )
+
 data$ClauseType &lt;- factor(data$ClauseType,
-                          levels = c(&quot;mat&quot;, &quot;sub&quot;, &quot;inf&quot;, &quot;ppl&quot;))</code></pre>
+                          levels = c(&quot;Matrix&quot;, &quot;Subordinate&quot;, &quot;Infinitival&quot;, &quot;Participial&quot;))</code></pre>
 <p>Combine IP-INF with IP-PPL and IP-MAT with IP-SUB for later plotting
 purposes</p>
 <pre class="r"><code>data &lt;- data %&gt;%
   mutate(Finiteness = ifelse(
-    ClauseType %in% c(&quot;ppl&quot;, &quot;inf&quot;),
+    ClauseType %in% c(&quot;Participial&quot;, &quot;Infinitival&quot;),
     &quot;NonFinite&quot;,
     &quot;Finite&quot;
   ))</code></pre>
@@ -563,147 +595,147 @@ purposes</p>
 <p>The number of postverbal thingies in the different clause types:</p>
 <pre class="r"><code>freq &lt;- table(data$ClauseType, data$WordOrder)
 freq</code></pre>
-<pre><code>##      
-##         vo   ov  ovo ovo_check
-##   mat 1359 3761  588        23
-##   sub  519 1400  166         4
-##   inf  462  569  116         1
-##   ppl   27   61    8         0</code></pre>
+<pre><code>##              
+##                 vo   ov  ovo ovo_check
+##   Matrix      1367 3766  587        23
+##   Subordinate  518 1401  165         4
+##   Infinitival  463  570  117         1
+##   Participial   27   61    8         0</code></pre>
 <p>And percentages for each clause type:</p>
 <pre class="r"><code>round(prop.table(freq, margin = 1) * 100, 3)</code></pre>
-<pre><code>##      
-##           vo     ov    ovo ovo_check
-##   mat 23.713 65.626 10.260     0.401
-##   sub 24.844 67.018  7.946     0.191
-##   inf 40.244 49.564 10.105     0.087
-##   ppl 28.125 63.542  8.333     0.000</code></pre>
+<pre><code>##              
+##                   vo     ov    ovo ovo_check
+##   Matrix      23.803 65.575 10.221     0.400
+##   Subordinate 24.808 67.098  7.902     0.192
+##   Infinitival 40.226 49.522 10.165     0.087
+##   Participial 28.125 63.542  8.333     0.000</code></pre>
 <p>And a look at the different elements:</p>
 <pre class="r"><code>table(data$ClauseType, data$WordOrder, data$Element)</code></pre>
 <pre><code>## , ,  = posobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat 1137  433   15        16
-##   sub  445  211    1         3
-##   inf  389  147    0         1
-##   ppl   17    2    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix      1145  433   15        16
+##   Subordinate  443  212    1         3
+##   Infinitival  390  147    0         1
+##   Participial   17    2    0         0
 ## 
 ## , ,  = pronobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat   15 1168    0         0
-##   sub    3  368    0         0
-##   inf   17   87    0         0
-##   ppl    1    1    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix        15 1164    0         0
+##   Subordinate    3  367    0         0
+##   Infinitival   17   87    0         0
+##   Participial    1    1    0         0
 ## 
 ## , ,  = pronobj_and_posobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    2   57  167         0
-##   sub    1   17   43         0
-##   inf    6    7   10         0
-##   ppl    1    1    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         2   57  166         0
+##   Subordinate    1   17   43         0
+##   Infinitival    6    7   10         0
+##   Participial    1    1    0         0
 ## 
 ## , ,  = pronobj_and_qobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    1   29   42         0
-##   sub    0    9    9         0
-##   inf    0    2    1         0
-##   ppl    0    0    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         1   29   42         0
+##   Subordinate    0    9    9         0
+##   Infinitival    0    2    1         0
+##   Participial    0    0    0         0
 ## 
 ## , ,  = qobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat  190  175    1         1
-##   sub   64   71    1         0
-##   inf   24   28    0         0
-##   ppl    3    2    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix       190  175    1         1
+##   Subordinate   64   71    1         0
+##   Infinitival   24   28    0         0
+##   Participial    3    2    0         0
 ## 
 ## , ,  = rfl
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    6  665    2         0
-##   sub    2  184    0         0
-##   inf   21   49    0         0
-##   ppl    5    1    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         6  666    1         0
+##   Subordinate    3  185    0         0
+##   Infinitival   21   50    0         0
+##   Participial    5    1    0         0
 ## 
 ## , ,  = rfl_and_posobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    3    4   25         0
-##   sub    0    5    3         0
-##   inf    0    0    0         0
-##   ppl    0    0    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         3    4   26         0
+##   Subordinate    0    5    3         0
+##   Infinitival    0    0    0         0
+##   Participial    0    0    0         0
 ## 
 ## , ,  = rfl_and_pronobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    0   13    0         0
-##   sub    0    5    0         0
-##   inf    0    1    0         0
-##   ppl    0    0    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         0   13    0         0
+##   Subordinate    0    5    0         0
+##   Infinitival    0    1    0         0
+##   Participial    0    0    0         0
 ## 
 ## , ,  = rfl_and_qobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    0    1    1         0
-##   sub    0    1    0         0
-##   inf    0    0    0         0
-##   ppl    0    0    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         0    1    1         0
+##   Subordinate    0    1    0         0
+##   Infinitival    0    0    0         0
+##   Participial    0    0    0         0
 ## 
 ## , ,  = rp
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    1  710    9         0
-##   sub    2  351    3         0
-##   inf    3  177    0         0
-##   ppl    0   54    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         1  718    9         0
+##   Subordinate    2  350    3         0
+##   Infinitival    3  177    0         0
+##   Participial    0   54    0         0
 ## 
 ## , ,  = rp_and_posobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    3   81  218         3
-##   sub    0   42   83         1
-##   inf    1   20   84         0
-##   ppl    0    0    7         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         3   82  219         3
+##   Subordinate    0   42   83         1
+##   Infinitival    1   20   85         0
+##   Participial    0    0    7         0
 ## 
 ## , ,  = rp_and_pronobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    0  209   42         0
-##   sub    0   56   10         0
-##   inf    0   18    6         0
-##   ppl    0    0    0         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         0  207   41         0
+##   Subordinate    0   55   10         0
+##   Infinitival    0   18    6         0
+##   Participial    0    0    0         0
 ## 
 ## , ,  = rp_and_qobj
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    1   23   48         3
-##   sub    2   15    9         0
-##   inf    1    5    5         0
-##   ppl    0    0    1         0
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         1   24   48         3
+##   Subordinate    2   15    9         0
+##   Infinitival    1    5    5         0
+##   Participial    0    0    1         0
 ## 
 ## , ,  = rp_and_rfl
 ## 
-##      
-##         vo   ov  ovo ovo_check
-##   mat    0  193   18         0
-##   sub    0   65    4         0
-##   inf    0   28   10         0
-##   ppl    0    0    0         0</code></pre>
+##              
+##                 vo   ov  ovo ovo_check
+##   Matrix         0  193   18         0
+##   Subordinate    0   67    3         0
+##   Infinitival    0   28   10         0
+##   Participial    0    0    0         0</code></pre>
 <div id="looking-at-the-messy-codes" class="section level4">
 <h4>Looking at the messy codes</h4>
 <p>Straightforward recoding:</p>
@@ -831,37 +863,45 @@ data</h4>
   mutate_if(is.character, as.factor)
 
 summary(data)</code></pre>
-<pre><code>##  ClauseType     WordOrder             Element        Modality         Year     
-##  mat:5731   vo       :2367   posobj       :2817   spoken :1041   Min.   :1413  
-##  sub:2089   ov       :5791   pronobj      :1660   written:8023   1st Qu.:1750  
-##  inf:1148   ovo      : 878   rp           :1310                  Median :1926  
-##  ppl:  96   ovo_check:  28   rfl          : 935                  Mean   :1851  
-##                              qobj         : 560                  3rd Qu.:1947  
-##                              rp_and_posobj: 543                  Max.   :2000  
-##                              (Other)      :1239                                
-##        Corpus    
-##  ourcorpus:2274  
-##  ppchy    :6790  
-##                  
-##                  
-##                  
-##                  
-##                  
-##                                                        Text          Token     
-##  1996e-dimantstein.int.yid,                              : 468   Min.   :   2  
-##  1925e-bastomski.nar-folk.yid,                           : 229   1st Qu.:  89  
-##  2000eh-kraut.int.yid,                                   : 222   Median : 263  
-##  1916e-aleykhem-bandiii-nybc202585_0012_0039.nar-fic.yid,: 210   Mean   :1110  
-##  1947e-royte-pomerantsen,248                             : 167   3rd Qu.:1032  
-##  1995e-abramson.int.yid,                                 : 161   Max.   :6697  
-##  (Other)                                                 :7607                 
-##      Finiteness     RP        RFL       PRONOBJ    POSOBJ      QOBJ     
-##  Finite   :7820   OV :2502   OV :1244   OV :2320   OV :1031   OV : 364  
-##  NonFinite:1244   VO :  21   VO :  37   VO :  47   VO :2661   VO : 402  
-##                   NAs:6541   NAs:7783   NAs:6697   NAs:5372   NAs:8298  
-##                                                                         
-##                                                                         
-##                                                                         
+<pre><code>##        ClauseType       WordOrder             Element        Modality   
+##  Matrix     :5743   vo       :2375   posobj       :2825   spoken :1055  
+##  Subordinate:2088   ov       :5798   pronobj      :1655   written:8023  
+##  Infinitival:1151   ovo      : 877   rp           :1317                 
+##  Participial:  96   ovo_check:  28   rfl          : 938                 
+##                                      qobj         : 560                 
+##                                      rp_and_posobj: 546                 
+##                                      (Other)      :1237                 
+##       Year            Corpus    
+##  Min.   :1413   ourcorpus:2288  
+##  1st Qu.:1750   ppchy    :6790  
+##  Median :1926                   
+##  Mean   :1851                   
+##  3rd Qu.:1947                   
+##  Max.   :2000                   
+##                                 
+##                                                        Text     
+##  1996e-dimantstein.int.yid,                              : 468  
+##  1925e-bastomski.nar-folk.yid,                           : 229  
+##  1916e-aleykhem-bandiii-nybc202585_0012_0039.nar-fic.yid,: 210  
+##  2000eh-kraut.int.yid,                                   : 195  
+##  1947e-royte-pomerantsen,248                             : 167  
+##  1995e-abramson.int.yid,                                 : 161  
+##  (Other)                                                 :7648  
+##      Token            Finiteness     RP        RFL       PRONOBJ    POSOBJ    
+##  Min.   :   2.0   Finite   :7831   OV :2512   OV :1250   OV :2311   OV :1033  
+##  1st Qu.:  87.0   NonFinite:1247   VO :  21   VO :  38   VO :  47   VO :2670  
+##  Median : 258.5                    NAs:6545   NAs:7790   NAs:6720   NAs:5375  
+##  Mean   :1106.3                                                               
+##  3rd Qu.:1030.0                                                               
+##  Max.   :6697.0                                                               
+##                                                                               
+##   QOBJ     
+##  OV : 365  
+##  VO : 402  
+##  NAs:8311  
+##            
+##            
+##            
 ## </code></pre>
 </div>
 </div>
@@ -905,12 +945,12 @@ which can be fixed by more thoughtful querying in the future</p>
 <caption>Proportion of VO order by IP type and constituent (all
 data)</caption>
 <colgroup>
-<col width="11%" />
+<col width="12%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="19%" />
 <col width="17%" />
-<col width="17%" />
-<col width="15%" />
-<col width="20%" />
-<col width="18%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -924,31 +964,31 @@ data)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
-<td align="left">0.74% (11/1493)</td>
-<td align="left">1.06% (18/1703)</td>
-<td align="left">0.99% (9/911)</td>
-<td align="left">73.09% (1570/2148)</td>
-<td align="left">55.06% (283/514)</td>
+<td align="left">Matrix</td>
+<td align="left">0.73% (11/1502)</td>
+<td align="left">1.06% (18/1696)</td>
+<td align="left">0.99% (9/913)</td>
+<td align="left">73.17% (1579/2158)</td>
+<td align="left">54.95% (283/515)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">0.80% (5/626)</td>
-<td align="left">0.78% (4/511)</td>
-<td align="left">0.75% (2/265)</td>
-<td align="left">67.61% (576/852)</td>
+<td align="left">0.79% (4/509)</td>
+<td align="left">1.12% (3/269)</td>
+<td align="left">67.45% (574/851)</td>
 <td align="left">46.67% (84/180)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
-<td align="left">1.46% (5/342)</td>
+<td align="left">Infinitival</td>
+<td align="left">1.46% (5/343)</td>
 <td align="left">15.44% (23/149)</td>
-<td align="left">21.21% (21/99)</td>
-<td align="left">73.80% (490/664)</td>
+<td align="left">21.00% (21/100)</td>
+<td align="left">73.87% (492/666)</td>
 <td align="left">46.97% (31/66)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/62)</td>
 <td align="left">50.00% (2/4)</td>
 <td align="left">83.33% (5/6)</td>
@@ -989,10 +1029,10 @@ data)</caption>
 <caption>Proportion of VO order by IP type and constituent
 (PPCHY)</caption>
 <colgroup>
-<col width="11%" />
+<col width="12%" />
 <col width="17%" />
 <col width="17%" />
-<col width="15%" />
+<col width="14%" />
 <col width="20%" />
 <col width="18%" />
 </colgroup>
@@ -1008,7 +1048,7 @@ data)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
+<td align="left">Matrix</td>
 <td align="left">0.98% (11/1123)</td>
 <td align="left">0.53% (7/1326)</td>
 <td align="left">0.16% (1/608)</td>
@@ -1016,7 +1056,7 @@ data)</caption>
 <td align="left">50.40% (190/377)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">1.09% (5/457)</td>
 <td align="left">0.74% (3/408)</td>
 <td align="left">0.63% (1/158)</td>
@@ -1024,7 +1064,7 @@ data)</caption>
 <td align="left">44.06% (63/143)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
+<td align="left">Infinitival</td>
 <td align="left">1.15% (3/262)</td>
 <td align="left">11.71% (13/111)</td>
 <td align="left">13.64% (9/66)</td>
@@ -1032,7 +1072,7 @@ data)</caption>
 <td align="left">41.86% (18/43)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/34)</td>
 <td align="left">NaN% (0/0)</td>
 <td align="left">100.00% (2/2)</td>
@@ -1073,12 +1113,12 @@ data)</caption>
 <caption>Proportion of VO order by IP type and constituent (Our
 Corpus)</caption>
 <colgroup>
-<col width="12%" />
+<col width="13%" />
 <col width="15%" />
-<col width="17%" />
-<col width="17%" />
+<col width="16%" />
+<col width="16%" />
 <col width="19%" />
-<col width="18%" />
+<col width="17%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1092,31 +1132,31 @@ Corpus)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
-<td align="left">0.00% (0/370)</td>
-<td align="left">2.92% (11/377)</td>
-<td align="left">2.64% (8/303)</td>
-<td align="left">85.56% (409/478)</td>
-<td align="left">67.88% (93/137)</td>
+<td align="left">Matrix</td>
+<td align="left">0.00% (0/379)</td>
+<td align="left">2.97% (11/370)</td>
+<td align="left">2.62% (8/305)</td>
+<td align="left">85.66% (418/488)</td>
+<td align="left">67.39% (93/138)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">0.00% (0/169)</td>
-<td align="left">0.97% (1/103)</td>
-<td align="left">0.93% (1/107)</td>
-<td align="left">80.56% (145/180)</td>
+<td align="left">0.99% (1/101)</td>
+<td align="left">1.80% (2/111)</td>
+<td align="left">79.89% (143/179)</td>
 <td align="left">56.76% (21/37)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
-<td align="left">2.50% (2/80)</td>
+<td align="left">Infinitival</td>
+<td align="left">2.47% (2/81)</td>
 <td align="left">26.32% (10/38)</td>
-<td align="left">36.36% (12/33)</td>
-<td align="left">83.72% (144/172)</td>
+<td align="left">35.29% (12/34)</td>
+<td align="left">83.91% (146/174)</td>
 <td align="left">56.52% (13/23)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/28)</td>
 <td align="left">50.00% (2/4)</td>
 <td align="left">75.00% (3/4)</td>
@@ -1157,12 +1197,12 @@ Corpus)</caption>
 <caption>Proportion of VO order by IP type and constituent (Written
 sources)</caption>
 <colgroup>
-<col width="11%" />
-<col width="17%" />
-<col width="17%" />
+<col width="12%" />
+<col width="16%" />
+<col width="16%" />
 <col width="15%" />
 <col width="20%" />
-<col width="18%" />
+<col width="17%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1176,7 +1216,7 @@ sources)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
+<td align="left">Matrix</td>
 <td align="left">0.84% (11/1316)</td>
 <td align="left">0.60% (9/1499)</td>
 <td align="left">0.51% (4/781)</td>
@@ -1184,7 +1224,7 @@ sources)</caption>
 <td align="left">51.66% (218/422)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">0.90% (5/556)</td>
 <td align="left">0.63% (3/473)</td>
 <td align="left">0.43% (1/230)</td>
@@ -1192,7 +1232,7 @@ sources)</caption>
 <td align="left">43.12% (69/160)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
+<td align="left">Infinitival</td>
 <td align="left">1.28% (4/313)</td>
 <td align="left">13.57% (19/140)</td>
 <td align="left">21.88% (21/96)</td>
@@ -1200,7 +1240,7 @@ sources)</caption>
 <td align="left">50.91% (28/55)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/53)</td>
 <td align="left">50.00% (2/4)</td>
 <td align="left">83.33% (5/6)</td>
@@ -1211,7 +1251,7 @@ sources)</caption>
 </table>
 <p>If we want to compare these to the <code>spoken</code> sources, it
 might make sense to filter by 20th century only:</p>
-<pre class="r"><code>data %&gt;%
+<pre class="r"><code>table_post1900 &lt;- data %&gt;%
   filter(Modality == &quot;written&quot;, Year &gt;= 1900) %&gt;%
   pivot_longer(
     cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
@@ -1234,64 +1274,31 @@ might make sense to filter by 20th century only:</p>
   ) %&gt;%
   select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %&gt;%
   knitr::kable(
-    caption = &quot;Proportion of VO order by IP type and constituent (Written sources, post-1900)&quot;
-  )</code></pre>
-<table>
-<caption>Proportion of VO order by IP type and constituent (Written
-sources, post-1900)</caption>
-<colgroup>
-<col width="12%" />
-<col width="15%" />
-<col width="16%" />
-<col width="16%" />
-<col width="20%" />
-<col width="18%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">ClauseType</th>
-<th align="left">RP</th>
-<th align="left">PRONOBJ</th>
-<th align="left">RFL</th>
-<th align="left">POSOBJ</th>
-<th align="left">QOBJ</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">mat</td>
-<td align="left">0.37% (3/803)</td>
-<td align="left">0.57% (4/707)</td>
-<td align="left">0.71% (4/560)</td>
-<td align="left">85.28% (991/1162)</td>
-<td align="left">64.47% (147/228)</td>
-</tr>
-<tr class="even">
-<td align="left">sub</td>
-<td align="left">0.64% (2/313)</td>
-<td align="left">0.35% (1/283)</td>
-<td align="left">0.00% (0/162)</td>
-<td align="left">84.06% (364/433)</td>
-<td align="left">54.55% (54/99)</td>
-</tr>
-<tr class="odd">
-<td align="left">inf</td>
-<td align="left">0.96% (2/209)</td>
-<td align="left">19.70% (13/66)</td>
-<td align="left">26.32% (20/76)</td>
-<td align="left">88.65% (367/414)</td>
-<td align="left">70.97% (22/31)</td>
-</tr>
-<tr class="even">
-<td align="left">ppl</td>
-<td align="left">0.00% (0/49)</td>
-<td align="left">50.00% (2/4)</td>
-<td align="left">83.33% (5/6)</td>
-<td align="left">91.67% (22/24)</td>
-<td align="left">100.00% (2/2)</td>
-</tr>
-</tbody>
-</table>
+    caption = &quot;Proportion of VO order by IP type and constituent (Written sources, post-1900)&quot;,
+    col.names = c(&quot;Clause Type&quot;, &quot;Verbal Particle&quot;, &quot;Pronominal Object&quot;, &quot;Reflexive NP&quot;, &quot;Nominal Object&quot;, &quot;Quantified Object&quot;),
+    format = &quot;latex&quot;
+  ) 
+
+table_post1900</code></pre>
+<pre class="r"><code>writeLines(table_post1900)</code></pre>
+<pre><code>## \begin{table}
+## 
+## \caption{\label{tab:unnamed-chunk-17}Proportion of VO order by IP type and constituent (Written sources, post-1900)}
+## \centering
+## \begin{tabular}[t]{l|l|l|l|l|l}
+## \hline
+## Clause Type &amp; Verbal Particle &amp; Pronominal Object &amp; Reflexive NP &amp; Nominal Object &amp; Quantified Object\\
+## \hline
+## Matrix &amp; 0.37\% (3/803) &amp; 0.57\% (4/707) &amp; 0.71\% (4/560) &amp; 85.28\% (991/1162) &amp; 64.47\% (147/228)\\
+## \hline
+## Subordinate &amp; 0.64\% (2/313) &amp; 0.35\% (1/283) &amp; 0.00\% (0/162) &amp; 84.06\% (364/433) &amp; 54.55\% (54/99)\\
+## \hline
+## Infinitival &amp; 0.96\% (2/209) &amp; 19.70\% (13/66) &amp; 26.32\% (20/76) &amp; 88.65\% (367/414) &amp; 70.97\% (22/31)\\
+## \hline
+## Participial &amp; 0.00\% (0/49) &amp; 50.00\% (2/4) &amp; 83.33\% (5/6) &amp; 91.67\% (22/24) &amp; 100.00\% (2/2)\\
+## \hline
+## \end{tabular}
+## \end{table}</code></pre>
 <p>And the remainder (pre-1900)</p>
 <pre class="r"><code>data %&gt;%
   filter(Modality == &quot;written&quot;, Year &lt;= 1899) %&gt;%
@@ -1322,7 +1329,7 @@ sources, post-1900)</caption>
 <caption>Proportion of VO order by IP type and constituent (Written
 sources, pre-1900)</caption>
 <colgroup>
-<col width="12%" />
+<col width="13%" />
 <col width="16%" />
 <col width="16%" />
 <col width="16%" />
@@ -1341,7 +1348,7 @@ sources, pre-1900)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
+<td align="left">Matrix</td>
 <td align="left">1.56% (8/513)</td>
 <td align="left">0.63% (5/792)</td>
 <td align="left">0.00% (0/221)</td>
@@ -1349,7 +1356,7 @@ sources, pre-1900)</caption>
 <td align="left">36.60% (71/194)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">1.23% (3/243)</td>
 <td align="left">1.05% (2/190)</td>
 <td align="left">1.47% (1/68)</td>
@@ -1357,7 +1364,7 @@ sources, pre-1900)</caption>
 <td align="left">24.59% (15/61)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
+<td align="left">Infinitival</td>
 <td align="left">1.92% (2/104)</td>
 <td align="left">8.11% (6/74)</td>
 <td align="left">5.00% (1/20)</td>
@@ -1365,7 +1372,7 @@ sources, pre-1900)</caption>
 <td align="left">25.00% (6/24)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/4)</td>
 <td align="left">NaN% (0/0)</td>
 <td align="left">NaN% (0/0)</td>
@@ -1406,11 +1413,11 @@ sources, pre-1900)</caption>
 <caption>Proportion of VO order by IP type and constituent (Spoken
 sources)</caption>
 <colgroup>
-<col width="12%" />
+<col width="13%" />
 <col width="16%" />
 <col width="16%" />
 <col width="16%" />
-<col width="20%" />
+<col width="19%" />
 <col width="17%" />
 </colgroup>
 <thead>
@@ -1425,31 +1432,31 @@ sources)</caption>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">mat</td>
-<td align="left">0.00% (0/177)</td>
-<td align="left">4.41% (9/204)</td>
-<td align="left">3.85% (5/130)</td>
-<td align="left">92.64% (214/231)</td>
-<td align="left">70.65% (65/92)</td>
+<td align="left">Matrix</td>
+<td align="left">0.00% (0/186)</td>
+<td align="left">4.57% (9/197)</td>
+<td align="left">3.79% (5/132)</td>
+<td align="left">92.53% (223/241)</td>
+<td align="left">69.89% (65/93)</td>
 </tr>
 <tr class="even">
-<td align="left">sub</td>
+<td align="left">Subordinate</td>
 <td align="left">0.00% (0/70)</td>
-<td align="left">2.63% (1/38)</td>
-<td align="left">2.86% (1/35)</td>
-<td align="left">79.10% (53/67)</td>
+<td align="left">2.78% (1/36)</td>
+<td align="left">5.13% (2/39)</td>
+<td align="left">77.27% (51/66)</td>
 <td align="left">75.00% (15/20)</td>
 </tr>
 <tr class="odd">
-<td align="left">inf</td>
-<td align="left">3.45% (1/29)</td>
+<td align="left">Infinitival</td>
+<td align="left">3.33% (1/30)</td>
 <td align="left">44.44% (4/9)</td>
-<td align="left">0.00% (0/3)</td>
-<td align="left">88.00% (44/50)</td>
+<td align="left">0.00% (0/4)</td>
+<td align="left">88.46% (46/52)</td>
 <td align="left">27.27% (3/11)</td>
 </tr>
 <tr class="even">
-<td align="left">ppl</td>
+<td align="left">Participial</td>
 <td align="left">0.00% (0/9)</td>
 <td align="left">NaN% (0/0)</td>
 <td align="left">NaN% (0/0)</td>
@@ -1690,6 +1697,13 @@ are not informative to the position of the pronoun when one element
 precedes and one element follows the verb.</p>
 </div>
 </div>
+</div>
+<div id="to-do" class="section level2">
+<h2>TO DO:</h2>
+<ul>
+<li>Format tables for LaTeX (with writeLines)</li>
+<li>Write relevant plots to file</li>
+</ul>
 </div>
 
 

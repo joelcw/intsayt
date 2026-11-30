@@ -64,12 +64,17 @@ data <- mutate_if(data, is.character, as.factor)
 data$Year <- as.numeric(as.character(data$Year))
 
 summary(data)
+
+
+data %>%
+  filter(if_any(everything(), is.na))
 ```
 
-Remove NAs (Some tokens without labels?)
+Remove NAs (Some tokens without labels). Check also that everything in the Finished folder has been re-IDd (and includes `int` in the title if appropriate, as it will default to `written` otherwise).
 ```{r}
 data <- na.omit(data)
 summary(data)
+
 ```
 
 Check for dating errors (when token number is listed as the year instead of actual year).
@@ -84,15 +89,24 @@ Reorder some labels for convenience
 ```{r}
 data$WordOrder <- factor(data$WordOrder, levels = c("vo", "ov", "ovo", "ovo_check"))
 
+data$ClauseType <- case_when(
+    data$ClauseType == "mat" ~ "Matrix",
+    data$ClauseType == "sub" ~ "Subordinate",
+    data$ClauseType == "inf" ~ "Infinitival",
+    data$ClauseType == "ppl" ~ "Participial"
+  )
+
 data$ClauseType <- factor(data$ClauseType,
-                          levels = c("mat", "sub", "inf", "ppl"))
+                          levels = c("Matrix", "Subordinate", "Infinitival", "Participial"))
+
 ```
+
 
 Combine IP-INF with IP-PPL and IP-MAT with IP-SUB for later plotting purposes
 ```{r}
 data <- data %>%
   mutate(Finiteness = ifelse(
-    ClauseType %in% c("ppl", "inf"),
+    ClauseType %in% c("Participial", "Infinitival"),
     "NonFinite",
     "Finite"
   ))
@@ -359,7 +373,7 @@ data %>%
 If we want to compare these to the `spoken` sources, it might make sense to filter by 20th century only:
 
 ```{r}
-data %>%
+table_post1900 <- data %>%
   filter(Modality == "written", Year >= 1900) %>%
   pivot_longer(
     cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
@@ -382,8 +396,14 @@ data %>%
   ) %>%
   select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
   knitr::kable(
-    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)"
-  )
+    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronominal Object", "Reflexive NP", "Nominal Object", "Quantified Object"),
+    format = "latex"
+  ) 
+
+table_post1900
+
+writeLines(table_post1900)
 ```
 
 And the remainder (pre-1900)
@@ -671,3 +691,8 @@ data %>%
 Similar overall shape but maybe a more dramatic rise for the pronominals in nonfinite clauses, so could be more interesting.
 
 If we just care about pronouns (and less so about reflexives, particles), then I would adjust the Coding Queries so they prioritise pronominals over the "both" cases (with reflexives and particles), which are not informative to the position of the pronoun when one element precedes and one element follows the verb.
+
+## TO DO:
+
+* Format tables for LaTeX (with writeLines)
+* Write relevant plots to file
