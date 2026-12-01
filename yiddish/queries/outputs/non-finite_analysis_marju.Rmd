@@ -373,7 +373,7 @@ data %>%
 If we want to compare these to the `spoken` sources, it might make sense to filter by 20th century only:
 
 ```{r}
-table_post1900 <- data %>%
+data %>%
   filter(Modality == "written", Year >= 1900) %>%
   pivot_longer(
     cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
@@ -397,14 +397,45 @@ table_post1900 <- data %>%
   select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
   knitr::kable(
     caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)",
-    col.names = c("Clause Type", "Verbal Particle", "Pronominal Object", "Reflexive NP", "Nominal Object", "Quantified Object"),
-    format = "latex"
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
   ) 
 
-table_post1900
-
-writeLines(table_post1900)
 ```
+
+Write this to tex format, excluding Quantified objects (table too wide for the slides).
+
+```{r}
+data %>%
+  filter(Modality == "written", Year >= 1900) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
+
+```
+
 
 And the remainder (pre-1900)
 
@@ -432,9 +463,44 @@ data %>%
   ) %>%
   select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
   knitr::kable(
-    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)"
+    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)",
+        col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
   )
 ```
+
+Again, let's tex this (without quantified objects):
+
+```{r}
+data %>%
+  filter(Modality == "written", Year <= 1899) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
+```
+
 
 
 #### Spoken sources
@@ -463,10 +529,43 @@ data %>%
   ) %>%
   select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
   knitr::kable(
-    caption = "Proportion of VO order by IP type and constituent (Spoken sources)"
+    caption = "Proportion of VO order by IP type and constituent (Spoken sources)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
   )
 ```
 
+And tex this (without quantified objects):
+
+```{r}
+data %>%
+  filter(Modality == "spoken") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Spoken sources)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
+```
 
 
 ### Make some plots
@@ -512,6 +611,8 @@ data %>%
   ) +
   theme_minimal()
 ```
+<br>
+
 There's a weird drop at the end for PRONOBJ, from the way the LOESS lines are fitted. Annoying! Anyway, there is too much going on here to present this..
 
 #### Compare "diagnostic" ones against regular nominative objects (written texts)
@@ -587,7 +688,7 @@ Redo the plot excluding cases with fewer than 3 (a bit arbitrary?) observations 
 
 ```{r message=FALSE, warning=FALSE}
 
-data %>%
+plot1 <- data %>%
   filter(Modality == "written") %>%
   pivot_longer(
     cols = c(RP, RFL, PRONOBJ, POSOBJ),
@@ -635,13 +736,20 @@ data %>%
   colour = guide_legend(order = 1)
 ) +
   theme_minimal()
+
+plot1
+
+ggsave("yiddish-manythings.png", plot = plot1, #LaTeX doesn't like underscore in plot names...
+       width = 8, height = 5,
+       dpi = 300)
 ```
+<br>
 
 Try the same with just nominal/pronominal objects (in case RPs and reflexives are acting weird):
 
 ```{r message=FALSE, warning=FALSE}
 
-data %>%
+plot2 <- data %>%
   filter(Modality == "written") %>%
   pivot_longer(
     cols = c(PRONOBJ, POSOBJ),
@@ -686,13 +794,17 @@ data %>%
   colour = guide_legend(order = 1)
 ) +
   theme_minimal()
+
+plot2
+
+ggsave("yiddish-onlypronouns.png", plot = plot2,
+       width = 8, height = 5,
+       dpi = 300)
+
 ```
+<br>
 
 Similar overall shape but maybe a more dramatic rise for the pronominals in nonfinite clauses, so could be more interesting.
 
 If we just care about pronouns (and less so about reflexives, particles), then I would adjust the Coding Queries so they prioritise pronominals over the "both" cases (with reflexives and particles), which are not informative to the position of the pronoun when one element precedes and one element follows the verb.
 
-## TO DO:
-
-* Format tables for LaTeX (with writeLines)
-* Write relevant plots to file
