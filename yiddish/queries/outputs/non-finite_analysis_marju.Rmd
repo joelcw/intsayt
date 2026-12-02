@@ -1,7 +1,7 @@
 ---
-title: "Marju's Coding Query Adventures"
+title: "Yiddish VO/OV"
 author: "MK"
-#date: "2026-11-11"
+date: "`r format(Sys.time(), '%d %B, %Y')`"
 output: html_document
 ---
 
@@ -10,29 +10,30 @@ output: html_document
 ```{r message=FALSE, warning=FALSE}
 library(ggplot2)
 library(dplyr)
+library(tidyr)
 library(lme4) # probably a bit too optimistic with the amount of data we have!
 ```
 
 ## Background
 
-I ran coding queries on PPCHY and our finished files, looking for pronominal object / RP / RP-H following non-finite verbs in IP-MAT, IP-SUB, IP-INF and IP-PPL.
+I ran coding queries on PPCHY and our finished files, looking for pronominal/nominal object / reflexive / RP / RP-H preceding and following non-finite verbs in IP-MAT, IP-SUB, IP-INF and IP-PPL.
 
-I also grabbed the ones with pronominal object / RP / RP-H preceding non-finite verbs, for a fuller picture. In these, I have excluded cases where the pronominal object precedes a finite auxiliary, as I'm assuming that these would not be informative.
+I have excluded cases where the element of interest precedes a finite auxiliary, as I'm assuming that these would not be informative.
 
 ### Summary of Variables
 
+The messy version
+
 | Variable | Labels | Comments |
 | -------- | ------ | -------- |
-| `ClauseType` | `mat`, `sub`, `inf` | IP-MAT, IP-SUB, IP-INF |
-| `WordOrder` | `ov`, `vo`, `badone` | "v" being the non-finite verb, "o" being a catch-all for pronominal object, RP, RP-H. `badone` is for cases where there is something relevant both preceding and following the non-finite verb. |
-| `Element` | `rp`, `object`, `both` | `rp` includes both RP and RP-H. `both` flags cases where there's both a pronominal object and an RP/RP-H in the specified `WordOrder` position |
+| `ClauseType` | `mat`, `sub`, `inf`, `ppl` | IP-MAT, IP-SUB, IP-INF, IP-PPL, these are later sorted into Finite and NonFinite |
+| `WordOrder` | `ov`, `vo`, `ovo`, `ovo_check` | "v" being the non-finite verb, "o" being a catch-all for object, reflexive, RP, RP-H. `ovo` is for cases where there is something relevant both preceding and following the non-finite verb, with `ovo_check` for the ones where the preverbal one is nominal (and the postverbal one might thus be of interest, based on the `Element` value. |
+| `Element` | `rp`, `pronobj`, `rfl`, `posobj`, `qobj` etc | `rp` includes both RP and RP-H. There are additional `_and_` labels here that can be sorted according to the analysis, which include multiple elements of interest in the same toke. |
 | `Modality` | `spoken`, `written` | I've switched from genre to this for now, as it's perhaps more relevant for our talk (and less messy). |
 | `Year` | Numerical values | Based on ID labels (look out for confusion with token numbers though!) |
 | `Corpus` | `ppchy`, `ourcorpus` | The files the data comes from. |
 | `Text` |  | Whatever is printed in the ID labels |
 | `Token` |  | Token label within the text, stripped off of ID label |
-
-We'll want to add `Year` in as well, but the labelling in PPCHY is a bit tricky.
 
 ## Prepare Data
 
@@ -63,12 +64,17 @@ data <- mutate_if(data, is.character, as.factor)
 data$Year <- as.numeric(as.character(data$Year))
 
 summary(data)
+
+
+data %>%
+  filter(if_any(everything(), is.na))
 ```
 
-Remove NAs (some tokens without labels?)
+Remove NAs (Some tokens without labels). Check also that everything in the Finished folder has been re-IDd (and includes `int` in the title if appropriate, as it will default to `written` otherwise).
 ```{r}
 data <- na.omit(data)
 summary(data)
+
 ```
 
 Check for dating errors (when token number is listed as the year instead of actual year).
@@ -79,8 +85,35 @@ data %>% filter (Year == Token)
 ```
 
 
+Reorder some labels for convenience
+```{r}
+data$WordOrder <- factor(data$WordOrder, levels = c("vo", "ov", "ovo", "ovo_check"))
 
-## Descriptive Stats
+data$ClauseType <- case_when(
+    data$ClauseType == "mat" ~ "Matrix",
+    data$ClauseType == "sub" ~ "Subordinate",
+    data$ClauseType == "inf" ~ "Infinitival",
+    data$ClauseType == "ppl" ~ "Participial"
+  )
+
+data$ClauseType <- factor(data$ClauseType,
+                          levels = c("Matrix", "Subordinate", "Infinitival", "Participial"))
+
+```
+
+
+Combine IP-INF with IP-PPL and IP-MAT with IP-SUB for later plotting purposes
+```{r}
+data <- data %>%
+  mutate(Finiteness = ifelse(
+    ClauseType %in% c("Participial", "Infinitival"),
+    "NonFinite",
+    "Finite"
+  ))
+```
+
+
+### Messy-messy!
 
 The number of postverbal thingies in the different clause types:
 
@@ -100,100 +133,678 @@ And a look at the different elements:
 ```{r}
 table(data$ClauseType, data$WordOrder, data$Element)
 ```
+#### Looking at the messy codes
 
+Straightforward recoding:
 
+* `ovo` for `posobj` is not behaving well and is picking up stuff where one of the nominal objects is before the finite verb. Recode these as `vo`. `ovo_check` ones would be true OVO for these, so I'll have to exclude them for now...
+* `ovo` for `pronobj_and_posobj` means `ov` for `pronobj` and `vo` for `posobj`. Could double count these for the purposes of plotting to have more data in each category; likewise for `pronobj_and_qobj`
+* `ovo` for `rfl_and_posobj` have `ov` for `rfl` and `vo` for `posobj`; likewise for `rfl_and_qobj`
+* `rp_and_posobj` `ovo` are `ov` for `rp` and `vo` for `posobj`, vice versa for `ovo_check`; Same for `rp_and_qobj`.
 
+Coding query things to worry about another time:
 
-Pulling out the VO tokens
+* `ovo` for `rp`, `rfl`, `rp_and_pronobj` and `rp_and_rfl` are a mess because they include cases with regular objects postverbally. Oops! Will need to fix the queries. For now, just exclude these hoping that I'm not generating a confound.
+* just a couple of OVO ones for `qobj` - who knows what is happening here. Get rid. Maybe investigate later why these have different labels (these are from ourcorpus)
+* currently no `posobj_and_qobj` label; worry about this later (if at all)
 
-```{r}
-vo_data <- subset(data, WordOrder == "vo")
+#### Let's add some element-based variables to avoid duplicating the data
 
-vo_data %>% add_count(Text) %>% arrange(desc(n)) %>% select(-c(WordOrder, Token, n)) %>% summary
-# sorted by which text has the most of these, as the summary function only shows the first few instances 
-```
-
-How are these distributed?
-
-```{r}
-table(vo_data$ClauseType, vo_data$Modality)
-```
-
-
-Combine IP-INF with IP-PPL and IP-MAT with IP-SUB for later plotting purposes
 ```{r}
 data <- data %>%
-  mutate(Finiteness = ifelse(
-    ClauseType %in% c("ppl", "inf"),
-    "NonFinite",
-    "Finite"
-  ))
+  mutate(RP = case_when(
+   Element == "rp" & WordOrder == "vo" ~ "VO",
+   Element == "rp" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_posobj" & WordOrder == "ovo" ~ "OV",
+   Element == "rp_and_posobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "rp_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_posobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_qobj" & WordOrder == "ovo" ~ "OV",
+   Element == "rp_and_qobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "rp_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_qobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_pronobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_pronobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_rfl" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_rfl" & WordOrder == "vo" ~ "VO", # that should cover the RPs and exclude messy cases
+  TRUE ~ NA_character_ 
+  ),
+  RFL = case_when(
+   Element == "rfl" & WordOrder == "vo" ~ "VO",
+   Element == "rfl" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_posobj" & WordOrder == "ovo" ~ "OV",
+   Element == "rfl_and_posobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "rfl_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_posobj" & WordOrder == "vo" ~ "VO",
+   Element == "rfl_and_qobj" & WordOrder == "ovo" ~ "OV",
+   Element == "rfl_and_qobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "rfl_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_qobj" & WordOrder == "vo" ~ "VO",
+   Element == "rfl_and_pronobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_pronobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_rfl" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_rfl" & WordOrder == "vo" ~ "VO", # that should cover the RFLs and exclude messy cases
+  TRUE ~ NA_character_ 
+  ),
+   PRONOBJ = case_when(
+   Element == "pronobj" & WordOrder == "vo" ~ "VO",
+   Element == "pronobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_posobj" & WordOrder == "ovo" ~ "OV",
+   Element == "pronobj_and_posobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "pronobj_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_posobj" & WordOrder == "vo" ~ "VO",
+   Element == "pronobj_and_qobj" & WordOrder == "ovo" ~ "OV",
+   Element == "pronobj_and_qobj" & WordOrder == "ovo_check" ~ "VO",
+   Element == "pronobj_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_qobj" & WordOrder == "vo" ~ "VO",
+   Element == "rfl_and_pronobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_pronobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_pronobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_pronobj" & WordOrder == "vo" ~ "VO", # that should cover the PRONOBJ
+  TRUE ~ NA_character_ 
+  ),
+   POSOBJ = case_when(
+   Element == "posobj" & WordOrder == "vo" ~ "VO",
+   Element == "posobj" & WordOrder == "ov" ~ "OV",
+   Element == "posobj" & WordOrder == "ovo" ~ "VO",   
+   Element == "pronobj_and_posobj" & WordOrder == "ovo" ~ "VO",
+   Element == "pronobj_and_posobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "pronobj_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_posobj" & WordOrder == "vo" ~ "VO",
+   Element == "rfl_and_posobj" & WordOrder == "ovo" ~ "VO",
+   Element == "rfl_and_posobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "rfl_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_posobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_posobj" & WordOrder == "ovo" ~ "VO",
+   Element == "rp_and_posobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "rp_and_posobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_posobj" & WordOrder == "vo" ~ "VO",    # that should cover the POSOBJ, since no query combined with qobj
+  TRUE ~ NA_character_ 
+  ),  
+     QOBJ = case_when(
+   Element == "qobj" & WordOrder == "vo" ~ "VO",
+   Element == "qobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_qobj" & WordOrder == "ovo" ~ "VO",
+   Element == "pronobj_and_qobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "pronobj_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "pronobj_and_qobj" & WordOrder == "vo" ~ "VO",
+   Element == "rfl_and_qobj" & WordOrder == "ovo" ~ "VO",
+   Element == "rfl_and_qobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "rfl_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "rfl_and_qobj" & WordOrder == "vo" ~ "VO",
+   Element == "rp_and_qobj" & WordOrder == "ovo" ~ "VO",
+   Element == "rp_and_qobj" & WordOrder == "ovo_check" ~ "OV",
+   Element == "rp_and_qobj" & WordOrder == "ov" ~ "OV",
+   Element == "rp_and_qobj" & WordOrder == "vo" ~ "VO",    # that should cover the QOBJ
+  TRUE ~ NA_character_ 
+  ) ) %>%
+  mutate_if(is.character, as.factor)
+
+summary(data)
+```
+
+## Exploring the Data
+
+### Cleaner tables
+
+Let's get the percent of postverbal occurrences for each element, in each clause type.
+This will include clauses that have multiple such elements, and I'm just treating things on an individual basis here.
+There are some exclusions as discussed in the messy bits above, some of which can be fixed by more thoughtful querying in the future
+
+#### All data
+
+```{r}
+data %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (all data)"
+  )
+```
+
+#### PPCHY
+
+```{r}
+data %>%
+  filter(Corpus == "ppchy") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (PPCHY)"
+  )
+```
+
+#### Our Corpus
+
+```{r}
+data %>%
+  filter(Corpus == "ourcorpus") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Our Corpus)"
+  )
+```
+
+#### Written sources
+
+```{r}
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources)"
+  )
+```
+
+If we want to compare these to the `spoken` sources, it might make sense to filter by 20th century only:
+
+```{r}
+data %>%
+  filter(Modality == "written", Year >= 1900) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
+  ) 
+
+```
+
+Write this to tex format, excluding Quantified objects (table too wide for the slides).
+
+```{r}
+data %>%
+  filter(Modality == "written", Year >= 1900) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, post-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
+
+```
+
+
+And the remainder (pre-1900)
+
+```{r}
+data %>%
+  filter(Modality == "written", Year <= 1899) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)",
+        col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
+  )
+```
+
+Again, let's tex this (without quantified objects):
+
+```{r}
+data %>%
+  filter(Modality == "written", Year <= 1899) %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Written sources, pre-1900)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
 ```
 
 
 
-
-## Make some plots
+#### Spoken sources
 
 ```{r}
-year_prop <- data %>%
-  group_by(WordOrder, Year, ClauseType, Corpus, Finiteness) %>%
-  summarise(n = n(), .groups = "drop_last") %>%
+data %>%
+  filter(Modality == "spoken") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ, QOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Spoken sources)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object", "Quantified Object")
+  )
+```
+
+And tex this (without quantified objects):
+
+```{r}
+data %>%
+  filter(Modality == "spoken") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(ClauseType, Constituent) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = mean(Order == "VO", na.rm = TRUE) * 100,
+    result = sprintf("%.2f%% (%d/%d)",
+                     prop_VO, n_VO, n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  select(ClauseType, Constituent, result) %>%
+  pivot_wider(
+    names_from = Constituent,
+    values_from = result
+  ) %>%
+  select(ClauseType, RP, PRONOBJ, RFL, POSOBJ)  %>%
+  knitr::kable(
+    caption = "Proportion of VO order by IP type and constituent (Spoken sources)",
+    col.names = c("Clause Type", "Verbal Particle", "Pronoun Object", "Reflexive NP", "Nominal Object"),
+    format = "latex"
+  ) %>%
+  writeLines()
+```
+
+
+### Make some plots
+
+#### All written data, by Clause Finiteness (instead of ClauseType), to simplify
+
+* Plotting `written` only, as `spoken` doesn't have much time variation and introduces possible confounds.
+
+```{r message=FALSE, warning=FALSE}
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ, QOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(Year, Constituent, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.5, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
+  geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+  labs(
+    x = "Year",
+    y = "Proportion of VO",
+    colour = "Constituent",
+    linetype = "Finiteness"
+  ) +
+  theme_minimal()
+```
+<br>
+
+There's a weird drop at the end for PRONOBJ, from the way the LOESS lines are fitted. Annoying! Anyway, there is too much going on here to present this..
+
+#### Compare "diagnostic" ones against regular nominative objects (written texts)
+
+Group pronominal objects, reflexives and RPs. Exclude quantified objects.
+
+```{r message=FALSE, warning=FALSE}
+
+data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  mutate(Constituent_comb = case_when(
+    Constituent %in% c("PRONOBJ", "RFL", "RP") ~ "Pronominal/Reflexive/RP",
+    Constituent == "POSOBJ" ~ "Nominal")) %>%
+  group_by(Year, Constituent_comb, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent_comb,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent_comb, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
+  geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+  labs(
+    x = "Year",
+    y = "Proportion of VO",
+    colour = "Constituent",
+    linetype = "Finiteness"
+  ) +
+  theme_minimal()
+```
+<br>
+
+There are a couple of unusual early texts with high percentages of VO for our diagnostic thingies in Non-Finite clauses.
+What's going on here?
+
+```{r}
+data %>% filter(Finiteness == 'NonFinite', Modality == 'written') %>%
+    pivot_longer(
+    cols = c(RP, RFL, PRONOBJ),
+    values_to = "Order"
+  ) %>%
   group_by(Year) %>%
-  mutate(prop = n / sum(n))
-
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = ClauseType)) +
-  geom_line() +
-  geom_point() +
-  scale_y_continuous(labels = scales::percent) +
-  labs(
-    x = "Year",
-    y = "Proportion of VO",
-    colour = "Clause Type"
-  ) +
-  theme_minimal()
-```
-Look at the two corpora separately as well
-
-```{r}
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = Corpus)) +
-  geom_line() +
-  geom_point() +
-  scale_y_continuous(labels = scales::percent) +
-  labs(
-    x = "Year",
-    y = "Proportion of VO",
-    colour = "Corpus"
-  ) +
-  theme_minimal()
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(prop_VO)) %>%
+  head()
 ```
 
-Looking at non-finite vs finite clauses:
+These all have just a single observation, which just so happens to be VO.
 
-```{r}
-year_prop %>%
-  filter(WordOrder == "vo") %>%
-  ggplot(aes(x = Year, y = prop, colour = Finiteness)) +
-  geom_line() +
+Redo the plot excluding cases with fewer than 3 (a bit arbitrary?) observations per cell to make things a bit more reliable.
+
+```{r message=FALSE, warning=FALSE}
+
+plot1 <- data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(RP, RFL, PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  mutate(Constituent_comb = case_when(
+    Constituent %in% c("PRONOBJ", "RFL", "RP") ~ "Pronominal/Reflexive/RP",
+    Constituent == "POSOBJ" ~ "Nominal")) %>%
+  group_by(Year, Constituent_comb, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  filter(n_VO + n_OV > 2) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent_comb,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent_comb, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
   geom_point() +
-  scale_y_continuous(labels = scales::percent) +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+ scale_colour_manual(values = c("mediumorchid4", "springgreen4")) +
   labs(
+    title = "Proportion of objects and particles following non-finite verbs (written sources)",
     x = "Year",
     y = "Proportion of VO",
-    colour = "Finiteness"
+    colour = "Constituent",
+    linetype = "Clause Finiteness",
+    shape = "Clause Finiteness"
   ) +
+    guides(
+  linetype = guide_legend(order = 2,
+                          override.aes = list(colour = "grey40")),
+  shape = guide_legend(order = 2),
+  colour = guide_legend(order = 1)
+) +
   theme_minimal()
+
+plot1
+
+ggsave("yiddish-manythings.png", plot = plot1, #LaTeX doesn't like underscore in plot names...
+       width = 8, height = 5,
+       dpi = 300)
 ```
+<br>
 
+Try the same with just nominal/pronominal objects (in case RPs and reflexives are acting weird):
 
+```{r message=FALSE, warning=FALSE}
 
-## TODO
+plot2 <- data %>%
+  filter(Modality == "written") %>%
+  pivot_longer(
+    cols = c(PRONOBJ, POSOBJ),
+    names_to = "Constituent",
+    values_to = "Order"
+  ) %>%
+  group_by(Year, Constituent, Finiteness) %>%
+  summarise(
+    n_VO = sum(Order == "VO", na.rm = TRUE),
+    n_OV = sum(Order == "OV", na.rm = TRUE),
+    prop_VO = n_VO / (n_VO + n_OV),
+    .groups = "drop"
+  ) %>%
+  filter(n_VO + n_OV > 2) %>%
+  ggplot(aes(
+    x = Year,
+    y = prop_VO,
+    colour = Constituent,
+    linetype = Finiteness,
+    shape = Finiteness,
+    group = interaction(Constituent, Finiteness)
+  )) +
+  geom_smooth(method = "loess", span = 0.7, se = F) + 
+  scale_linetype_manual(values = c("dotted", "solid")) +
+  geom_point() +
+  scale_shape_manual(values = c("Finite" = 1, "NonFinite" = 16)) +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_x_continuous(breaks = c(1400, 1500, 1600, 1700, 1800, 1900, 2000)) +
+ scale_colour_manual(values = c("mediumorchid4", "springgreen3"), labels = c("Nominal", "Pronominal")) +
+  labs(
+    title = "Proportion of objects following non-finite verbs (written sources)",
+    x = "Year",
+    y = "Proportion of VO",
+    colour = "Object Type",
+    linetype = "Clause Finiteness",
+    shape = "Clause Finiteness"
+  ) +
+  guides(
+  linetype = guide_legend(order = 2,
+                          override.aes = list(colour = "grey40")),
+  shape = guide_legend(order = 2),
+  colour = guide_legend(order = 1)
+) +
+  theme_minimal()
 
-* Add NP-RFL as a separate thing
-* Filter more by element type (pronouns more reliable than RP?)
-* Investigate the weird peaks - specific texts
-* Add regular (non-pronominal objects), to compare with Icelandic (?)
+plot2
+
+ggsave("yiddish-onlypronouns.png", plot = plot2,
+       width = 8, height = 5,
+       dpi = 300)
+
+```
+<br>
+
+Similar overall shape but maybe a more dramatic rise for the pronominals in nonfinite clauses, so could be more interesting.
+
+If we just care about pronouns (and less so about reflexives, particles), then I would adjust the Coding Queries so they prioritise pronominals over the "both" cases (with reflexives and particles), which are not informative to the position of the pronoun when one element precedes and one element follows the verb.
+
