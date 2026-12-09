@@ -2878,7 +2878,7 @@
                   (IP-SUB (IP-SUB (NP-SBJ (MAN מ’>))
                                   (HVP <האָט)
                                   (NP-OB1 *pro*)
-                                  (ADVP-DIR (ADV צוריק)
+                                  (ADVP-DIR (RP-ADV צוריק)
                                             (PP *ICH*-1))
                                   (ADVP-DIR (ADV אַרײַנ>))
                                   (VBN <געלאָזן)
@@ -7216,7 +7216,7 @@
 ( (FRAG (X UNK)
         (ADVP (NP-MSR (NUM פֿופֿצן)
                       (N יאָר))
-              (ADV צוריק))
+              (RP-ADV צוריק))
         (PUNC .))
   (ID 1995E-ABRAMSON.INT.YID,.748))
 
