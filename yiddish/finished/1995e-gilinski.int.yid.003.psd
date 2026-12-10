@@ -12,8 +12,7 @@
                           (N מלחמה))))
           (BEN געװען)
           (PUNC .)
-          (CODE {e:1:685.766}))
-  (ID Arie_Gilinski,1_0_1486_1497.133))
+          (CODE {e:1:685.766})) (ID 1995E-GILINSKI.INT.YID,.1))
 
 ( (IP-MAT (CODE {s:1:685.766})
           (NP-SBJ (D דאָס))
@@ -23,8 +22,7 @@
                   (ADJ ערשטע)
                   (N טעג))
           (PUNC ...)
-          (CODE {e:1:686.896}))
-  (ID Arie_Gilinski,1_0_1498_1504.134))
+          (CODE {e:1:686.896})) (ID 1995E-GILINSKI.INT.YID,.2))
 
 ( (IP-MAT (CODE {s:1:687.347})
           (INTJ oh)
@@ -39,8 +37,7 @@
           (NP-MSR (NUM צען)
                   (NS טעג))
           (PUNC .)
-          (CODE {e:1:689.669}))
-  (ID Arie_Gilinski,1_0_1507_1514.136))
+          (CODE {e:1:689.669})) (ID 1995E-GILINSKI.INT.YID,.3))
 
 ( (IP-MAT (CODE {s:1:689.977})
           (CONJ און)
@@ -67,8 +64,7 @@
                                        (RP אָנ>)
                                        (VB <לאָדן)))
           (PUNC .)
-          (CODE {e:1:697.727}))
-  (ID Arie_Gilinski,1_0_1515_1527.137))
+          (CODE {e:1:697.727})) (ID 1995E-GILINSKI.INT.YID,.4))
 
 ( (IP-MAT (CODE {s:1:697.727})
           (NP-SBJ (NUM אַכצן)
@@ -78,8 +74,7 @@
           (NP-OB1 (D אַ)
                   (N קלאָץ))
           (PUNC .)
-          (CODE {e:1:699.977}))
-  (ID Arie_Gilinski,1_0_1532_1538.139))
+          (CODE {e:1:699.977})) (ID 1995E-GILINSKI.INT.YID,.5))
 
 ( (IP-MAT (CODE {s:1:700.827})
           (CONJ און)
@@ -89,7 +84,7 @@
           (PP (P אױפֿ>)
               (NP (D <ן)
                   (N באַן־סטאַנציע)))
-          (PUNC ,)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.6))
 
 ( (IP-MAT (CONJ און)
           (NP-SBJ (MAN מע))
@@ -97,7 +92,7 @@
           (VBN געקײַקלט)
           (NP-OB1 (D די)
                   (NS קלעצער))
-          (PUNC .)))
+          (PUNC .)) (ID 1995E-GILINSKI.INT.YID,.7))
 
 ( (IP-MAT (NP-SBJ (MAN מ’>))
           (HVP <האָט)
@@ -118,8 +113,7 @@
                                       (PP (P אין)
                                           (NP (NPR אָסטראָלענקאָ))))))
           (PUNC .)
-          (CODE {e:1:710.177}))
-  (ID Arie_Gilinski,1_0_1553_1567.141))
+          (CODE {e:1:710.177})) (ID 1995E-GILINSKI.INT.YID,.8))
 
 ( (IP-MAT (CODE {s:1:711.027})
           (NP-SBJ (PRO איך))
@@ -134,7 +128,7 @@
                           (PP (P צװישן)
                               (NP (PRO זיך)))
                           (NP-OB1 (N פּױליש))))
-          (PUNC ,)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.9))
 
 ( (IP-MAT (CONJ און)
           (ADVP (ADV אַזױ)
@@ -158,7 +152,7 @@
                                       (NP-OB1 (D די)
                                               (N האָלץ)))))
           (PUNC .)
-          (CODE {e:1:721.327})))
+          (CODE {e:1:721.327})) (ID 1995E-GILINSKI.INT.YID,.10))
 
 ( (IP-MAT (CODE {s:1:721.477})
           (HVP האָב)
@@ -179,7 +173,7 @@
                       (IP-INF-SPE (NP-SBJ (PRO @מיר))
                                   (VB אַנטלױפֿן)))
           (PUNC ,)
-          (CODE {e:1:725.977})))
+          (CODE {e:1:725.977})) (ID 1995E-GILINSKI.INT.YID,.11))
 
 ( (IP-MAT-SPE (CODE {s:1:726.077})
               (ADVP (ADV אַניט))
@@ -188,7 +182,7 @@
               (VB שטאַרבן)
               (PP (P פֿון)
                   (NP (N הונגער)))
-              (PUNC .)))
+              (PUNC .)) (ID 1995E-GILINSKI.INT.YID,.12))
 
 ( (IP-MAT-SPE (NP-SBJ (ES ס’>))
               (BEP <איז)
@@ -198,7 +192,7 @@
                       (N אױסװעג@))
               (PUNC @")
               (PUNC .)
-              (CODE {e:1:728.777})))
+              (CODE {e:1:728.777})) (ID 1995E-GILINSKI.INT.YID,.13))
 
 ( (IP-MAT (CODE {s:1:729.277})
           (VBP זאָגט)
@@ -212,8 +206,7 @@
                                   (VB פּרוּװן@)))
           (PUNC @")
           (PUNC .)
-          (CODE {e:1:731.177}))
-  (ID Arie_Gilinski,1_0_1625_1632.145))
+          (CODE {e:1:731.177})) (ID 1995E-GILINSKI.INT.YID,.14))
 
 ( (IP-MAT (CODE {s:1:731.877})
           (CP-ADV (C אַז)
@@ -238,8 +231,7 @@
                 (NP-PRN (ADVR אַזױ)
                         (N פֿאַרנאַכט)))
           (PUNC .)
-          (CODE {e:1:738.627}))
-  (ID Arie_Gilinski,1_0_1633_1648.146))
+          (CODE {e:1:738.627})) (ID 1995E-GILINSKI.INT.YID,.15))
 
 ( (IP-MAT (CODE {s:1:738.627})
           (NP-SBJ (PRO זײ))
@@ -250,7 +242,7 @@
               (NP (D אַ)
                   (ADJ פֿאַרלאָזענע)
                   (N הײַזקע)))
-          (CODE {e:1:741.177})))
+          (CODE {e:1:741.177})) (ID 1995E-GILINSKI.INT.YID,.16))
 
 ( (IP-MAT (CODE {s:1:741.477})
           (CONJ און)
@@ -259,7 +251,7 @@
           (NP-RFL (PRO זיך))
           (VBN באַהאַלטן)
           (PUNC .)
-          (CODE {e:1:742.777})))
+          (CODE {e:1:742.777})) (ID 1995E-GILINSKI.INT.YID,.17))
 
 ( (IP-MAT (CODE {s:1:745.027})
           (PP (FS (P אױפֿן))
@@ -281,8 +273,7 @@
           (REP (NP-RFL (PRO זיך)))
           (CODE {COM:REP_or_NP-DBL?_not_disfluent})
           (PUNC .)
-          (CODE {e:1:749.177}))
-  (ID Arie_Gilinski,1_0_1662_1676.148))
+          (CODE {e:1:749.177})) (ID 1995E-GILINSKI.INT.YID,.18))
 
 ( (IP-MAT (CODE {s:1:749.427})
           (CONJ און)
@@ -309,8 +300,7 @@
                                                     (PP (P בײַ)
                                                         (NP (N נאַכט))))))))
           (PUNC .)
-          (CODE {e:1:753.927}))
-  (ID Arie_Gilinski,1_0_1677_1693.149))
+          (CODE {e:1:753.927})) (ID 1995E-GILINSKI.INT.YID,.19))
 
 ( (IP-MAT (CODE {s:1:754.827})
           (INTJ נו)
@@ -319,7 +309,7 @@
           (HVP האָבן)
           (VBN געװאַרט)
           (PUNC ,)
-          (CODE {e:1:756.477})))
+          (CODE {e:1:756.477})) (ID 1995E-GILINSKI.INT.YID,.20))
 
 ( (IP-MAT (CODE {s:1:758.227})
           (NP-OB1 (Q קײן)
@@ -329,7 +319,7 @@
           (NEG ניט)
           (HVN געהאַט)
           (PUNC .)
-          (CODE {e:1:760.227})))
+          (CODE {e:1:760.227})) (ID 1995E-GILINSKI.INT.YID,.21))
 
 ( (IP-MAT (CODE {s:1:760.377})
           (CONJ נאָר)
@@ -344,7 +334,7 @@
                           (NP-OB1 (D די)
                                   (NS רעדער))))
           (PUNC ,)
-          (CODE {e:1:764.627})))
+          (CODE {e:1:764.627})) (ID 1995E-GILINSKI.INT.YID,.22))
 
 ( (IP-MAT (CODE {s:1:765.127})
           (FS (HVP האָב)
@@ -399,7 +389,7 @@
                                   (RP אָפּ>)
                                   (VB <פֿאָרן))))
           (PUNC .)
-          (CODE {e:1:773.777})))
+          (CODE {e:1:773.777})) (ID 1995E-GILINSKI.INT.YID,.23))
 
 ( (IP-MAT (CODE {s:1:774.927})
           (NP-SBJ (PRO מיר))
@@ -416,8 +406,7 @@
                   (PP (P פֿון)
                       (NP (D אַ)
                           (N װאַגאָן)))))
-          (PUNC .))
-  (ID Arie_Gilinski,1_0_1758_1770.154))
+          (PUNC .)) (ID 1995E-GILINSKI.INT.YID,.24))
 
 ( (IP-MAT (NP-SBJ (ES ס’>))
           (BEP <איז)
@@ -432,14 +421,14 @@
                       (VBP הײסט)
                       (NP-SBJ (D דאָס)))
           (PUNC .)
-          (CODE {e:1:780.777})))
+          (CODE {e:1:780.777})) (ID 1995E-GILINSKI.INT.YID,.25))
 
 ( (IP-MAT (CODE {s:1:780.927})
           (NP-SBJ (PRO כ’>))
           (HVP <האָב)
           (NP-OB1 (Q אַלץ))
           (VBN געקענט)
-          (PUNC ,)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.26))
 
 ( (IP-MAT (PP (P פֿון)
               (NP (NP (NS באַנען))
@@ -451,7 +440,7 @@
           (NP-OB1 (Q אַלץ))
           (VBN געקענט)
           (PUNC .)
-          (CODE {e:1:783.427})))
+          (CODE {e:1:783.427})) (ID 1995E-GILINSKI.INT.YID,.27))
 
 ( (IP-MAT (CODE {s:1:783.427})
           (DISFL דאָ-)
@@ -466,7 +455,7 @@
           (BEP זײַנען)
           (VBN געלעגן)
           (IP-PPL (VAN באַהאַלטן))
-          (PUNC .)))
+          (PUNC .)) (ID 1995E-GILINSKI.INT.YID,.28))
 
 ( (IP-MAT (NP-SBJ (PRO כ’>))
           (HVP <האָב)
@@ -476,13 +465,13 @@
           (PP (P אױף)
               (NP (D דער)
                   (N ערד)))
-          (PUNC ,)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.29))
 
 ( (IP-MAT (BEP בין)
           (NP-SBJ (PRO איך))
           (VAN באַהאַלטן)
           (PUNC .)
-          (CODE {e:1:788.077})))
+          (CODE {e:1:788.077})) (ID 1995E-GILINSKI.INT.YID,.30))
 
 ( (IP-MAT (CODE {s:1:788.377})
           (PP (P צו>)
@@ -494,7 +483,7 @@
           (NEG ניט)
           (VBN געפֿונען)
           (PUNC ,)
-          (CODE {e:1:790.227})))
+          (CODE {e:1:790.227})) (ID 1995E-GILINSKI.INT.YID,.31))
 
 ( (IP-MAT (CODE {s:1:790.527})
           (CONJ און)
@@ -506,7 +495,7 @@
           (PP (P נאָך)
               (NP (NPR אָסטראָלענקאָ)))
           (PUNC .)
-          (CODE {e:1:793.527})))
+          (CODE {e:1:793.527})) (ID 1995E-GILINSKI.INT.YID,.32))
 
 ( (IP-MAT (CODE {s:1:794.577})
           (IP-MAT-ADV (NP-SBJ (PRO מיר))
@@ -526,17 +515,17 @@
           (PUNC ,)
           (PUNC "@)
           (IP-IMP-SPE (VBI @לאָ@)
-                      (IP-INF (NP-SBJ (PRO @מיר))
-                              (ADVP-DIR (ADV אַראָפּ>))
-                              (VB <שפּרינגען)))
-          (PUNC ,)))
+                      (IP-INF-SPE (NP-SBJ (PRO @מיר))
+                                  (ADVP-DIR (ADV אַראָפּ>))
+                                  (VB <שפּרינגען)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.33))
 
 ( (IP-MAT-SPE (MDP װעלן)
               (NP-SBJ (PRO מיר))
               (NP-RFL (PRO זיך))
               (RP אָפּ>)
               (VB <האַלטן)
-              (PUNC ,)))
+              (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.34))
 
 ( (IP-MAT-SPE (MDP קענען)
               (NP-SBJ (PRO מיר))
@@ -545,7 +534,7 @@
               (VB זוכן)
               (PUNC ...)
               (PUNC ")
-              (CODE {e:1:800.577})))
+              (CODE {e:1:800.577})) (ID 1995E-GILINSKI.INT.YID,.35))
 
 ( (IP-MAT (CODE {s:1:800.577})
           (IP-MAT-ADV (HVP האָט)
@@ -565,14 +554,14 @@
           (VBN <געשפּרונגען)
           (Q בײדע)
           (PUNC .)
-          (CODE {e:1:804.327})))
+          (CODE {e:1:804.327})) (ID 1995E-GILINSKI.INT.YID,.36))
 
 ( (IP-MAT (CODE {s:1:804.727})
           (NP-SBJ (PRO מיר))
           (BEP זײַנען)
           (ADVP-DIR (ADV אַראָפּ>))
           (VBN <געשפּרונגען)
-          (PUNC ,)))
+          (PUNC ,)) (ID 1995E-GILINSKI.INT.YID,.37))
 
 ( (CP-QUE-MAT (CONJ אָבער)
               (WADVP-1 (WADV װי))
@@ -582,14 +571,14 @@
                       (PP (P אַריבער)
                           (NP (D דעם)
                               (N טײַך))))
-              (PUNC ?)))
+              (PUNC ?)) (ID 1995E-GILINSKI.INT.YID,.38))
 
 ( (IP-MAT (ADVP-LOC (ADV דאָרט))
           (BEP איז)
           (NP-SBJ (D אַ)
                   (ADJ גרױסער)
                   (N טײַך))
-          (CODE {e:1:808.827})))
+          (CODE {e:1:808.827})) (ID 1995E-GILINSKI.INT.YID,.39))
 
 ( (IP-MAT (CODE {s:1:808.827})
           (CONJ און)
@@ -599,7 +588,7 @@
           (BEN געװען)
           (VAN צערויִנירט)
           (CODE {COM:ruined?_with_yiddish_morphology})
-          (PUNC .)))
+          (PUNC .)) (ID 1995E-GILINSKI.INT.YID,.40))
 
 ( (IP-MAT (NP-SBJ (PRO זײ))
           (HVP האָבן)
@@ -610,8 +599,7 @@
                       (NP-OB1 (D דעם)
                               (N בריק)))
           (PUNC .)
-          (CODE {e:1:813.127}))
-  (ID Arie_Gilinski,1_0_1901_1909.164))
+          (CODE {e:1:813.127})) (ID 1995E-GILINSKI.INT.YID,.41))
 
 ( (IP-MAT (CODE {s:1:814.027})
           (BEP זײַנען)
@@ -624,7 +612,7 @@
                         (NP (D <ם)
                             (N ברעג)
                             (PP (P פֿון)
-                                (NP (N װאַסער))))))))
+                                (NP (N װאַסער))))))) (ID 1995E-GILINSKI.INT.YID,.42))
 
 ( (IP-MAT (CONJ און)
           (NP-SBJ (MAN מ’>))
@@ -634,15 +622,14 @@
                   (ADJ קלײנע)
                   (N שיפֿעלע))
           (PUNC .)
-          (CODE {e:1:819.627})))
+          (CODE {e:1:819.627})) (ID 1995E-GILINSKI.INT.YID,.43))
 
 ( (FRAG (CODE {s:1:820.927})
         (BEN געװען)
         (TO צו)
         (PUNC ...)
         (BREAK 0)
-        (CODE {e:1:821.986}))
-  (ID Arie_Gilinski,1_0_1925_1927.166))
+        (CODE {e:1:821.986})) (ID 1995E-GILINSKI.INT.YID,.44))
 
 ( (FRAG (CODE {s:1:822.727})
         (DISFL eh)
@@ -660,7 +647,7 @@
                                 (PP (P אױף)
                                     (NP (FW FISHING))))))
         (PUNC .)
-        (CODE {e:1:826.536})))
+        (CODE {e:1:826.536})) (ID 1995E-GILINSKI.INT.YID,.45))
 
 ( (IP-MAT (CODE {s:1:827.377})
           (BEP זײַנען)
@@ -669,7 +656,7 @@
                     (ADV אַרײַן)
                     (PP (P אין)
                         (DISFL פֿ-)
-                        (BREAK 0)))))
+                        (BREAK 0)))) (ID 1995E-GILINSKI.INT.YID,.46))
 
 ( (IP-MAT (CONJ אָבער)
           (CP-QUE-MAT-PRN (WADVP-1 (WADV װי))
