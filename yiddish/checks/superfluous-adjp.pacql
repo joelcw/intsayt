@@ -1,0 +1,7 @@
+# Superfluous ADJP
+# from intsayt sanity_checks/superfluous-adjp.q
+# 'noun' is not defined in the CS query, so it is a label no tree has:
+# the check finds nothing, in CorpusSearch too.
+@ADJP|QP idomsonly ADJ-.*|ADJR-.*|ADJS-.*|VA.*|Q.*
+ADJP|QP precedes noun
+ADJP|QP hassister noun

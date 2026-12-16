@@ -1,0 +1,3 @@
+# Bad bare QP
+# from intsayt sanity_checks/bad-bare-qp.q
+(IP|RRC).* idoms @QP

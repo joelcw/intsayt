@@ -1,0 +1,5 @@
+# Bad VB*
+# from intsayt sanity_checks/bad-vb.q
+IP.* idoms @[1]VB.*|VAN
+[1]VB.*|VAN hassister [2]VB.*|VAN
+[1]VB.*|VAN !hassister CONJ

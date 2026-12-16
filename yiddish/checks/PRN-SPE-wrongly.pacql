@@ -1,0 +1,3 @@
+# wrong order of PRN and SPE
+# from intsayt sanity_checks/PRN-SPE-wrongly.q
+.*PRN.*SPE.*|.*SBJ.*SPE.* labelexists

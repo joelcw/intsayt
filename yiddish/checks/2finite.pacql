@@ -1,0 +1,6 @@
+# Two finite verbs in the same IP
+# from intsayt sanity_checks/2finite.q
+define: yiddish.def
+
+IP.* idoms @[1]finite_verb_ice
+IP.* idoms [2]finite_verb_ice

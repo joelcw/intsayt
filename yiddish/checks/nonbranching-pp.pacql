@@ -1,0 +1,5 @@
+# Nonbranching PP
+# from intsayt sanity_checks/nonbranching-pp.q
+# Differs from CorpusSearch in punctuation: Treebank Studio skips every PUNC node (as the
+# corpus manifest says); CS skips only some, by their text ('.' and ',' but not '!' or a quote).
+[1]PP.* idomsonly @[2]PP.*

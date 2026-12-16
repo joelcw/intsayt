@@ -1,0 +1,15 @@
+# How Treebank Studio reads the Yiddish files when Annotald runs the checks:
+# which label holds the tree ID, which labels are punctuation and codes
+# (skipped in "only daughter" and "number of daughters" tests). Annotald
+# uses only these format settings; for searching the corpus, Treebank Studio
+# has its own treebankstudio.toml (made by 'treebankstudio corpus add').
+
+[corpus]
+id = "intsayt-yiddish-checks"
+name = "Intsayt Yiddish (format for the checks)"
+files = "../finished/*.psd"
+
+[format]
+id_label = "ID"
+punctuation_labels = ["PUNC"]
+code_labels = ["CODE"]

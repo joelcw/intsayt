@@ -1,0 +1,7 @@
+# Bad Passive2
+# from intsayt sanity_checks/bad-passive2.q
+define: yiddish.def
+
+nongap_ip idoms @.*AN
+nongap_ip idoms BE.*|RD.*
+.*AN idomsleaf .*-קומע.ן

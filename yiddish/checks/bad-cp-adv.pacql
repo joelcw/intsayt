@@ -1,0 +1,5 @@
+# Bad CP-ADV
+# from intsayt sanity_checks/bad-cp-adv.q
+[9].* idoms @CP-ADV.*
+[9].* !haslabel IP.*|PP.*|CONJP.*|CP-ADV.*
+[8].* idoms [9].*

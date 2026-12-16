@@ -1,0 +1,6 @@
+# Missing C in embedded CP-QUE
+# from intsayt sanity_checks/missing-c-cpque.q
+IP.* doms @CP-QUE-SUB|CP-QUE-SUB-SBJ
+CP-QUE-SUB|CP-QUE-SUB-SBJ idoms IP-SUB.*
+CP-QUE-SUB|CP-QUE-SUB-SBJ !idoms C
+IP-SUB.* !idomsnumber 1 VBP|BEP|DOP|HVP

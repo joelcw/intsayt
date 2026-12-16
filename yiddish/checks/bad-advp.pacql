@@ -1,0 +1,4 @@
+# Bad ADVP
+# from intsayt sanity_checks/bad-advp.q
+@ADVP.* idoms ADV
+ADVP.* idoms RP.*

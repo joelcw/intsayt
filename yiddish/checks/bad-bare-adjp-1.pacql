@@ -1,0 +1,8 @@
+# Bare ADJP at IP level
+# from intsayt sanity_checks/bad-bare-adjp-1.q
+define: yiddish.def
+
+IP.* idoms @ADJP
+IP.* idoms finite_verb_ice
+IP.* !idoms B.*|R.*
+finite_verb_ice !haslabel B.*|R.*

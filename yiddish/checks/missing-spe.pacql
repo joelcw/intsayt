@@ -1,0 +1,8 @@
+# Missing SPE
+# from intsayt sanity_checks/missing-spe.q
+define: yiddish.def
+
+IP.*SPE.*|CP.*SPE.* doms @nonspe_ip
+
+none:
+IP-MAT-PRN doms nonspe_ip

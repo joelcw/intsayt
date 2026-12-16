@@ -1,0 +1,9 @@
+# Missing CP
+# from intsayt sanity_checks/missing-cp.q
+# Differs from CorpusSearch: CS's '!x idoms y' only looks for x properly inside a node:
+# boundary, so it never flags a clause whose mother is not inside an IP (a top-level
+# clause, or one right under SENT, CP-QUE-MAT, FRAG ...). This check flags those too.
+@IP-SUB.* labelexists
+
+none:
+CP.*|CONJP|IP-SUB.* idoms IP-SUB.*

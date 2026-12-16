@@ -1,0 +1,6 @@
+# Bare NP-PRN at IP level
+# from intsayt sanity_checks/bad-npprn.q
+IP.* idoms @NP-PRN
+NP-PRN !hasindex
+IP.* idoms NP-SBJ.*
+NP-SBJ.* !idomsleaf \*.*

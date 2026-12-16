@@ -1,0 +1,6 @@
+# Bad argument
+# from intsayt sanity_checks/bad-argument.q
+@.*-SBJ.*|.*-OB[12]+ labelexists
+
+none:
+IP.*|VP|RRC.*|FRAG|FS idoms .*-SBJ.*|.*-OB[12]+

@@ -1,0 +1,9 @@
+# Bad PP complement
+# from intsayt sanity_checks/bad-pp-complement-1.q
+# Differs from CorpusSearch in punctuation: Treebank Studio skips every PUNC node (as the
+# corpus manifest says); CS skips only some, by their text ('.' and ',' but not '!' or a quote).
+# Also, CS's 'PP idomstotal> 1' is a different node from 'PP*' (any PP in
+# the boundary); here it is the same PP.
+@PP.* idoms P
+PP.* !idoms .*\+P|ADJP|ADVP|ADVP-RSP.*|CP-.*|NEG|NP|PP|IP-INF.*|IP-SMC.*|IP-PPL.*
+PP.* idomstotal> 1

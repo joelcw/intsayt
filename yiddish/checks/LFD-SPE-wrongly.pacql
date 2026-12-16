@@ -1,0 +1,3 @@
+# wrong order of LFD and SPE
+# from intsayt sanity_checks/LFD-SPE-wrongly.q
+LFD-SPE labelexists
