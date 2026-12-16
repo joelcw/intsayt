@@ -1,0 +1,12 @@
+# Annotald 2 for the Yiddish corpus. Annotald finds this file when it opens
+# a .psd file in this folder or below it (finished/, parsingInProgress/, ...).
+# Paths are relative to this folder.
+
+# the project's settings, then local changes read after them
+settings = ["parsingInProgress/yidSettings.js", "annotald-local.js"]
+
+# the sanity checks, as PaCQL queries (one .pacql file each)
+checks = "checks"
+
+# how Treebank Studio reads the files when it runs the checks (PUNC, CODE, ID)
+manifest = "checks/format.toml"
