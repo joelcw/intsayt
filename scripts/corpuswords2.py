@@ -11,6 +11,8 @@ allchars = 'a-zA-ZþæðöÞÆÐÖáéýúíóÁÉÝÚÍÓ\.$'
 def strip_sentence(theSentence):
     currentSentence = theSentence
     currentSentence = re.sub("\((CODE|ID) ([A-Z0-9\-\_\,\.\:\?\!\;]+)\)","",currentSentence)
+    #Joel added the next line dec. 17 2026 to try and catch other CODEs
+    currentSentence = re.sub("\(CODE (\{[A-Za-z0-9\-\_\,\.\:\?\!\;]+?)\}\)","",currentSentence)
     currentSentence = re.sub("\(([A-Z0-9\+\=\-\,\.\:\?\!\;]+) "," ",currentSentence)
     currentSentence = re.sub("[\)]+"," ",currentSentence)
     currentSentence = re.sub(" (["+allchars+"\-\,\.\:\?\!\;]+)-(["+allchars+"\-\,\.\:\?\!\;]+) "," \\1 ",currentSentence)
