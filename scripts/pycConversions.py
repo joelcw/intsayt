@@ -32,6 +32,9 @@ foo = foo.replace("(ADV צוריק","(RP-ADV צוריק")
 foo = foo.replace("(ADV אװעק","(RP-ADV אװעק")
 foo = foo.replace("(ADV אװעק>","(RP-ADV אװעק>")
 
+foo = foo.replace("(ADV אַװעק","(RP-ADV אַװעק")
+foo = foo.replace("(ADV אַװעק>","(RP-ADV אַװעק>")
+
 foo = foo.replace("(NUM און","(CONJ און")
 
 foo = foo.replace("BEF","BEP")
